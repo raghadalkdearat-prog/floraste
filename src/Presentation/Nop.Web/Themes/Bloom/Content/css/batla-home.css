@@ -1,0 +1,1423 @@
+/* Batla home uses the colors, type and buttons of the active Bloom preset. */
+.batla-home .page-body {
+  gap: clamp(30px, 4.6vw, 68px);
+}
+
+.batla-home .batla-hero {
+  display: grid;
+  position: relative;
+  min-height: clamp(320px, 38vw, 500px);
+  overflow: hidden;
+  border-radius: var(--bloom-radius-md);
+  background: #e5c4c0;
+  color: var(--bloom-on-band);
+}
+
+.batla-hero__copy {
+  position: relative;
+  z-index: 1;
+  width: 54%;
+  margin-left: auto;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: clamp(18px, 3vw, 36px);
+  padding: clamp(24px, 4vw, 58px) clamp(16px, 3vw, 42px);
+  text-align: center;
+}
+
+.batla-hero__copy h1 {
+  margin: 0;
+  color: var(--bloom-on-band);
+  font-size: var(--bloom-fs-3xl);
+  line-height: 1.12;
+}
+
+.batla-hero__copy h1::after {
+  content: "";
+  display: block;
+  width: 52%;
+  height: 3px;
+  margin: 16px auto 0;
+  border-radius: var(--bloom-radius-pill);
+  background: var(--bloom-accent);
+}
+
+.batla-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+
+.batla-home .bloom-section-title,
+.batla-home .home-page-product-grid > .title {
+  flex-direction: row;
+  justify-content: center;
+  gap: clamp(12px, 3vw, 42px);
+  margin: 0 0 16px;
+  font-size: var(--bloom-fs-2xl);
+}
+
+.batla-home .bloom-section-title::before,
+.batla-home .bloom-section-title::after,
+.batla-home .home-page-product-grid > .title::before,
+.batla-home .home-page-product-grid > .title::after {
+  content: "";
+  flex: 0 1 25%;
+  height: 1px;
+  background: var(--bloom-accent);
+}
+
+.batla-home .home-page-category-grid .item-grid,
+.batla-home .home-page-product-grid .item-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(8px, 1.3vw, 20px);
+  overflow: visible;
+  padding: 0;
+  margin: 0;
+}
+
+.batla-home .home-page-category-grid .item-box {
+  position: relative;
+  min-width: 0;
+  gap: 0;
+  border-radius: var(--bloom-radius-sm);
+  overflow: hidden;
+  background: var(--bloom-tint-2);
+}
+
+.batla-home .home-page-category-grid .title {
+  display: grid;
+  place-content: center;
+  flex: 1;
+  padding: 8px;
+  font-size: var(--bloom-fs-md);
+}
+
+.batla-home .home-page-category-grid .picture,
+.batla-home .home-page-product-grid .picture {
+  aspect-ratio: 5 / 4;
+  border-radius: 0;
+}
+
+.batla-home .home-page-category-grid .picture img,
+.batla-home .home-page-product-grid .picture img {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  mix-blend-mode: normal;
+}
+
+.batla-home .home-page-product-grid .product-item {
+  overflow: hidden;
+  border-radius: var(--bloom-radius-sm);
+  background: var(--bloom-tint-2);
+}
+
+.batla-occasions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: var(--bloom-radius-sm);
+  background: var(--bloom-primary-soft);
+}
+
+.batla-occasions h2 {
+  margin: 0;
+  padding-inline-end: 18px;
+  border-inline-end: 1px solid var(--bloom-border-strong);
+  font-size: var(--bloom-fs-lg);
+}
+
+.batla-occasions ul {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 8px 16px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.batla-occasions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--bloom-link);
+}
+
+.batla-occasions a::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-block-start: 1px solid;
+  border-inline-end: 1px solid;
+  transform: rotate(45deg);
+}
+
+[dir="rtl"] .batla-occasions a::after {
+  transform: rotate(-45deg);
+}
+
+.batla-finder .batla-assistant {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  overflow: hidden;
+  border-radius: var(--bloom-radius-md);
+  background: #e5c4c0;
+}
+
+.batla-finder .batla-assistant::after {
+  content: "";
+  background: center / cover no-repeat url("../../../../images/batla/hero.jpg");
+}
+
+.batla-finder .batla-assistant-content {
+  padding: clamp(18px, 3vw, 34px);
+}
+
+.batla-finder h2 {
+  margin: 0 0 12px;
+  font-size: var(--bloom-fs-2xl);
+  scroll-margin-top: 180px;
+}
+
+.batla-finder form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.batla-finder form label,
+.batla-finder form input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+
+.batla-finder form button {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
+.batla-finder #batla-status:empty,
+.batla-finder #batla-results:empty {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .batla-home .home-page-category-grid .item-grid,
+  .batla-home .home-page-product-grid .item-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .batla-occasions {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .batla-occasions h2 {
+    border: 0;
+    padding: 0;
+  }
+
+  .batla-finder .batla-assistant {
+    grid-template-columns: 1fr;
+  }
+
+  .batla-finder .batla-assistant::after {
+    min-height: 120px;
+  }
+}
+
+@media (max-width: 420px) {
+  .batla-finder form {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+.batla-home #batla-featured {
+  scroll-margin-top: 160px;
+}
+
+.batla-home #batla-featured .home-page-product-grid {
+  margin: 0;
+}
+
+.footer .batla-footer {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  text-align: center;
+}
+
+.batla-footer > * {
+  min-width: 0;
+  padding: 0 clamp(6px, 2vw, 20px);
+}
+
+.batla-footer > * + * {
+  border-inline-start: 1px solid var(--bloom-footer-border);
+}
+
+.batla-footer .bloom-footer-about {
+  align-items: center;
+  gap: 8px;
+}
+
+.batla-footer .bloom-footer-about__name {
+  font-size: var(--bloom-fs-2xl);
+}
+
+.batla-footer h2 {
+  margin: 0 0 8px;
+  font-size: var(--bloom-fs-lg);
+}
+
+.batla-footer ul,
+.batla-header-nav .batla-category-links {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (max-width: 600px) {
+  .footer .batla-footer {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 16px;
+  }
+
+  .batla-footer .bloom-footer-about {
+    grid-column: 1 / -1;
+  }
+
+  .batla-footer .bloom-footer-about + nav {
+    border-inline-start: 0;
+  }
+}
+
+.batla-hero__summary {
+  max-width: 38ch;
+  margin: 0;
+  color: var(--bloom-text-muted);
+  text-wrap: balance;
+}
+
+.batla-home #batla-categories-title {
+  scroll-margin-top: 160px;
+}
+
+.batla-finder .batla-assistant-intro {
+  margin: 0 0 16px;
+  color: var(--bloom-text-muted);
+}
+
+
+@media (max-width: 599px) {
+  .batla-home .batla-hero {
+    min-height: 0;
+  }
+
+  .batla-hero__copy {
+    width: 100%;
+  }
+
+}
+/* Store navigation and brand */
+.batla-header .bloom-mainbar {
+  background: var(--bloom-surface-2);
+  border-block-end: 1px solid var(--bloom-border);
+}
+
+.batla-header .batla-navbar {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas: "logo nav actions";
+  min-height: 64px;
+  column-gap: clamp(10px, 2vw, 30px);
+  padding-block: 6px;
+}
+
+.batla-navbar .header-logo {
+  justify-self: start;
+}
+
+.batla-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--bloom-text);
+  font: 600 clamp(1.45rem, 2.5vw, 2rem)/1 var(--bloom-font-heading);
+  white-space: nowrap;
+}
+
+.batla-wordmark .bloom-icon {
+  width: 1.15em;
+  height: 1.15em;
+  color: var(--bloom-primary);
+}
+
+.batla-wordmark:hover {
+  color: var(--bloom-primary);
+  text-decoration: none;
+}
+
+.batla-header-nav,
+.batla-header-nav .batla-category-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 4px clamp(10px, 1.5vw, 24px);
+}
+
+.batla-header-nav {
+  grid-area: nav;
+  font-size: var(--bloom-fs-sm);
+}
+
+.batla-header-nav a {
+  display: block;
+  position: relative;
+  padding-block: 8px;
+  color: var(--bloom-text);
+}
+
+.batla-header-nav a:hover,
+.batla-header-nav a[aria-current="page"],
+.batla-drawer-nav a[aria-current="page"] {
+  color: var(--bloom-primary);
+}
+
+.batla-header-nav a[aria-current="page"]::after {
+  position: absolute;
+  inset-inline: 0;
+  bottom: 2px;
+  height: 1px;
+  content: "";
+  background: var(--bloom-primary);
+}
+
+.batla-category-links {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.batla-navbar__actions {
+  grid-area: actions;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.batla-navbar__search > summary {
+  display: grid;
+  place-items: center;
+  color: var(--bloom-text);
+  width: var(--bloom-tap);
+  height: var(--bloom-tap);
+  border-radius: 50%;
+  cursor: pointer;
+  list-style: none;
+}
+
+.batla-navbar__search > summary::-webkit-details-marker {
+  display: none;
+}
+
+.batla-navbar__search > summary:hover {
+  color: var(--bloom-primary);
+  background: var(--bloom-tint-2);
+}
+
+.batla-navbar__search .search-box {
+  position: absolute;
+  inset-block-start: 100%;
+  inset-inline-end: 0;
+  z-index: 12;
+  width: min(360px, 100%);
+  padding: 12px;
+  border: 1px solid var(--bloom-border);
+  border-radius: var(--bloom-radius-sm);
+  background: var(--bloom-surface);
+  box-shadow: var(--bloom-shadow-1);
+}
+
+.batla-navbar .header-links .bloom-hl--inbox {
+  display: none;
+}
+
+.batla-drawer-nav a {
+  display: block;
+  padding: 10px 20px;
+  border-bottom: 1px solid var(--bloom-border);
+}
+
+@media (min-width: 1024px) {
+  #bloom-drawer {
+    display: none;
+  }
+}
+
+@media (max-width: 1023px) {
+  .batla-header .batla-navbar {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "menu logo actions";
+    column-gap: 6px;
+  }
+
+  .batla-navbar .batla-header-nav,
+  .batla-navbar .header-links .bloom-hl--account {
+    display: none;
+  }
+}
+
+
+.batla-home .batla-category-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  color: var(--bloom-text);
+  text-decoration: none;
+}
+
+.batla-home .batla-category-card .picture {
+  display: block;
+  aspect-ratio: 1;
+}
+
+.batla-home .batla-category-card:hover .title {
+  color: var(--bloom-primary);
+}
+
+
+.batla-home .home-page-product-grid .picture:has(.batla-featured-image) {
+  aspect-ratio: 1;
+}
+
+.batla-home .home-page-product-grid .picture > .batla-featured-image {
+  padding: 0;
+}
+
+.batla-navbar .header-logo a img.florea-logo,
+.batla-footer img.florea-logo {
+  display: block;
+  width: auto;
+  height: 54px;
+  max-height: none;
+  max-width: 122px;
+  object-fit: contain;
+}
+
+.batla-footer img.florea-logo {
+  height: 68px;
+  max-width: 150px;
+}
+
+.batla-footer .florea-footer-tagline {
+  margin-block-start: 5px;
+  color: var(--bloom-primary);
+  font-family: var(--bloom-font-heading);
+  font-size: clamp(1.15rem, 1.65vw, 1.45rem);
+  font-style: italic;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .batla-footer .florea-footer-tagline {
+  font-family: "Traditional Arabic", "Noto Naskh Arabic", "Times New Roman", serif;
+  font-size: clamp(1.45rem, 2.15vw, 1.9rem);
+  font-style: normal;
+}
+
+/* The hero uses the storefront width; the sections below use the content width. */
+.master-wrapper-content:has(.batla-home) {
+  width: 100%;
+  max-width: none;
+  padding-block-start: 0;
+  padding-inline: 0;
+}
+.batla-home .batla-hero {
+  width: 100%;
+  max-width: none;
+  margin-inline: 0;
+  border-radius: 0;
+}
+.batla-home__content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(30px, 4.6vw, 68px);
+  width: 100%;
+  max-width: var(--bloom-container);
+  margin-inline: auto;
+  padding-inline: var(--bloom-gutter);
+}
+html.bloom-container-full .batla-home__content {
+  max-width: none;
+}
+
+.batla-home__content > * { margin-block: 0; }
+
+
+.batla-home .batla-hero {
+  --florea-header-height: 78px;
+  min-height: calc(100svh - var(--florea-header-height));
+  grid-template-columns: minmax(0, 46fr) minmax(0, 54fr);
+  direction: ltr;
+  isolation: isolate;
+  background: #e5c4c0;
+}
+
+
+
+.batla-hero__copy {
+  grid-column: 2;
+  width: 100%;
+  margin: 0;
+  padding: clamp(30px, 5vw, 72px) clamp(22px, 5vw, 80px) 84px;
+  gap: clamp(16px, 2.5vw, 30px);
+}
+
+[dir="rtl"] .batla-hero__copy { direction: rtl; }
+.batla-hero__copy h1 {
+  max-width: 17ch;
+  font-size: clamp(2.25rem, 4.2vw, 5rem);
+  text-wrap: balance;
+}
+.batla-hero__copy h1::after { width: 72px; }
+.batla-hero__summary { max-width: 40ch; text-wrap: pretty; }
+
+.batla-hero__scroll {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgb(86 45 56 / .35);
+  border-radius: 50%;
+  background: rgb(255 246 245 / .55);
+  color: #562d38;
+}
+.batla-hero__scroll:hover { background: rgb(255 246 245 / .9); }
+.batla-hero__scroll span {
+  width: 9px;
+  height: 9px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+@media (max-width: 700px) {
+  .batla-home .batla-hero { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .batla-hero__copy { grid-column: 1; padding: 24px 20px 70px; }
+}
+
+
+/* A single editorial scene for the bouquet workshop. */
+.batla-home .florea-bouquet-builder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: clamp(24px, 4vw, 58px);
+  border-block: 1px solid var(--bloom-border);
+}
+.florea-bouquet-builder__intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 16px clamp(24px, 5vw, 80px);
+  align-items: end;
+  padding-block-end: clamp(18px, 3vw, 36px);
+}
+.florea-bouquet-builder__intro h2 {
+  font-family: var(--bloom-font-heading);
+  font-weight: 400;
+  margin: 0;
+  max-width: 14ch;
+  color: var(--bloom-primary);
+  font-size: clamp(2.4rem, 5.1vw, 5.3rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.florea-bouquet-builder__intro p {
+  margin: 0;
+  max-width: 45ch;
+  color: #634650;
+  font-family: var(--bloom-font-heading);
+  font-size: clamp(1.14rem, 1.7vw, 1.48rem);
+  font-weight: 400;
+  font-style: italic;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+[dir="rtl"] .florea-bouquet-builder__intro p {
+  font-family: "Noto Naskh Arabic", "Traditional Arabic", "Segoe UI", serif;
+  font-style: normal;
+  line-height: 1.85;
+}
+.florea-bouquet-builder__scene {
+  overflow: hidden;
+  background: var(--bloom-surface-2);
+}
+.florea-bouquet-builder__scene img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 1;
+  object-fit: cover;
+  object-position: 50% 52%;
+}
+.florea-bouquet-builder__finish {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 28px;
+  padding-block-start: clamp(18px, 2.8vw, 34px);
+}
+.florea-bouquet-builder__moments {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px clamp(10px, 2vw, 24px);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  color: var(--bloom-text);
+}
+.florea-bouquet-builder__moments li + li {
+  padding-inline-start: clamp(10px, 2vw, 24px);
+  border-inline-start: 1px solid var(--bloom-accent);
+}
+.florea-bouquet-builder__finish .button-1 {
+  display: inline-flex;
+  gap: 12px;
+  align-items: center;
+}
+@media (max-width: 700px) {
+  .florea-bouquet-builder__intro { grid-template-columns: 1fr; }
+  .florea-bouquet-builder__scene img { aspect-ratio: auto; }
+}
+
+.batla-navbar .header-logo a img.florea-logo {
+  width: clamp(104px, 12vw, 150px);
+  height: 70px;
+  max-width: 100%;
+}
+.batla-footer img.florea-logo {
+  width: 154px;
+  height: 102px;
+  max-width: 100%;
+}
+.florea-login .floraste-login-logo {
+  align-self: center;
+  width: 118px;
+  height: auto;
+}
+@media (max-width: 600px) {
+  .batla-navbar .header-logo a img.florea-logo {
+    width: 106px;
+    height: 56px;
+  }
+}
+
+/* Arched product photography for the homepage selection. */
+.batla-home #batla-featured {
+  background: var(--bloom-surface-2);
+  padding: clamp(18px, 3vw, 44px) clamp(12px, 2.5vw, 36px);
+}
+.batla-home #batla-featured .item-grid {
+  gap: clamp(14px, 2vw, 30px);
+}
+.batla-home #batla-featured .product-item {
+  background: transparent;
+  border-radius: 0;
+  overflow: visible;
+  gap: 12px;
+}
+.batla-home #batla-featured .product-item .picture {
+  aspect-ratio: 6 / 5;
+  border-radius: 50% 50% 3px 3px / 56% 56% 3px 3px;
+  overflow: hidden;
+}
+.batla-home #batla-featured .product-item .picture img {
+  object-position: center 47%;
+}
+.batla-home #batla-featured .product-item .details {
+  gap: 8px;
+}
+.batla-home #batla-featured .product-item .product-title {
+  font-size: clamp(1rem, 1.65vw, 1.5rem);
+  text-wrap: balance;
+}
+.batla-home #batla-featured .product-item .add-to-wishlist-button {
+  top: clamp(22px, 2.9vw, 46px);
+  inset-inline-end: clamp(5px, 1vw, 14px);
+}
+.batla-home #batla-featured .product-item .buttons {
+  margin-block-start: 4px;
+}
+@media (max-width: 800px) {
+  .batla-home #batla-featured .item-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+.batla-home .batla-hero {
+  background: #e5c4c0;
+}
+.batla-hero__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+@media (min-width: 901px) {
+  .batla-hero__image {
+    mask-image: linear-gradient(90deg, #000 56%, transparent 100%);
+  }
+}
+@media (max-width: 900px) {
+  .batla-home .batla-hero {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .batla-hero__image {
+    position: relative;
+    order: -1;
+    height: auto;
+    object-position: center;
+  }
+  .batla-hero__copy {
+    grid-column: 1;
+    width: 100%;
+    padding: 24px 20px 70px;
+  }
+}
+
+/* Floraste editorial homepage refresh: botanical arches, a richer shop bar,
+   and a more magazine-like story/product rhythm while retaining live catalog data. */
+.batla-home .page-body { gap: clamp(38px, 5.2vw, 78px); }
+.batla-header .bloom-mainbar { background: #fbf5f1; border-color: #ead9d1; }
+.batla-header .batla-navbar { min-height: 76px; grid-template-columns: minmax(120px, .7fr) minmax(0, 1.6fr) minmax(190px, .9fr); column-gap: clamp(16px, 2.4vw, 38px); }
+.batla-header-nav { gap: 4px clamp(18px, 2.4vw, 38px); font-size: 15px; letter-spacing: .015em; }
+.batla-header-nav a { padding-block: 11px; }
+.batla-header-nav a[aria-current="page"]::after { height: 2px; border-radius: 2px; }
+.batla-navbar__actions { gap: 6px; }
+.batla-navbar .header-selectors-wrapper { margin-inline-end: 8px; }
+.batla-navbar .header-links-wrapper { gap: 8px; }
+
+.batla-home .batla-hero { min-height: clamp(560px, calc(100svh - 76px), 820px); background: #e5c4c0; }
+.batla-home .batla-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: rgb(229 196 192 / .10); }
+.batla-hero__image { object-position: 12% center; }
+.batla-hero__copy { z-index: 1; width: 52%; padding-inline: clamp(28px, 5vw, 86px); }
+.batla-hero__copy h1 { max-width: 12ch; font-size: clamp(3rem, 5vw, 6rem); line-height: .99; letter-spacing: -.025em; }
+.batla-hero__copy h1::after { height: 2px; width: 84px; margin-top: 22px; }
+.batla-hero__summary { font-size: clamp(1rem, 1.35vw, 1.2rem); line-height: 1.8; }
+.batla-hero__actions .button-1 { min-width: 180px; border-radius: 999px; }
+.batla-hero__scroll { bottom: 22px; }
+
+.batla-home__content { gap: clamp(54px, 7vw, 104px); }
+.batla-home .bloom-home-categories { padding: clamp(20px, 3vw, 40px) clamp(16px, 3vw, 42px) clamp(26px, 4vw, 52px); border-radius: 0 0 42px 42px; background: #fbf4ef; }
+.batla-home .bloom-section-title { margin-block-end: clamp(18px, 2.5vw, 32px); font-size: clamp(2rem, 3.2vw, 3.35rem); }
+.batla-home .home-page-category-grid .item-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: clamp(16px, 2.2vw, 34px); }
+.batla-home .home-page-category-grid .item-box { overflow: visible; background: transparent; }
+.batla-home .batla-category-card { gap: 14px; align-items: center; }
+.batla-home .batla-category-card .picture { width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: 50% 50% 12px 12px / 48% 48% 12px 12px; background: #efdcd4; box-shadow: 0 12px 26px rgb(74 39 47 / .08); transition: transform .35s ease, box-shadow .35s ease; }
+.batla-home .batla-category-card .picture img { transition: transform .6s cubic-bezier(.2,.7,.2,1); }
+.batla-home .batla-category-card:hover .picture { transform: translateY(-5px); box-shadow: 0 18px 32px rgb(74 39 47 / .13); }
+.batla-home .batla-category-card:hover .picture img { transform: scale(1.06); }
+.batla-home .home-page-category-grid .title { flex: 0 0 auto; padding: 0; font-family: var(--bloom-font-heading); font-size: clamp(1rem, 1.55vw, 1.4rem); }
+
+.batla-home .florea-bouquet-builder { grid-template-columns: minmax(0, .78fr) minmax(0, 1.45fr); align-items: center; gap: clamp(30px, 5vw, 76px); padding: clamp(24px, 4vw, 54px) 0; border: 0; }
+.florea-bouquet-builder__intro { grid-template-columns: 1fr; align-content: center; align-items: start; gap: 18px; padding: 0; }
+.florea-bouquet-builder__intro::before { content: "A LITTLE MORE PERSONAL"; color: var(--bloom-gold-text); font-size: .72rem; font-weight: 700; letter-spacing: .18em; }
+[dir="rtl"] .florea-bouquet-builder__intro::before { content: "تفاصيل صغيرة، ذكرى أجمل"; letter-spacing: .04em; }
+.florea-bouquet-builder__intro h2 { max-width: 10ch; font-size: clamp(2.6rem, 4.3vw, 5rem); }
+.florea-bouquet-builder__intro p { max-width: 39ch; font-size: clamp(1.08rem, 1.45vw, 1.32rem); }
+.florea-bouquet-builder__scene { grid-column: 2; grid-row: 1 / span 2; overflow: hidden; border-radius: 48% 14px 14px 14px; background: #f4e3dc; }
+[dir="rtl"] .florea-bouquet-builder__scene { border-radius: 14px 48% 14px 14px; }
+.florea-bouquet-builder__scene img { min-height: 420px; max-height: 590px; aspect-ratio: 1.3 / 1; object-position: center; }
+.florea-bouquet-builder__finish { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; align-items: flex-start; gap: 22px; padding: 0; }
+.florea-bouquet-builder__moments { flex-direction: column; align-items: flex-start; gap: 8px; }
+.florea-bouquet-builder__moments li + li { border: 0; padding: 0; }
+.florea-bouquet-builder__moments li::before { content: "✳"; margin-inline-end: 9px; color: var(--bloom-primary); }
+.florea-bouquet-builder__finish .button-1 { border-radius: 999px; }
+
+.batla-home #batla-featured { position: relative; padding: clamp(24px, 4vw, 54px) clamp(16px, 3vw, 42px) clamp(30px, 4vw, 56px); border-radius: 4px 4px 44px 4px; background: #fbf4ef; }
+.batla-home #batla-featured .home-page-product-grid > .title { margin-block-end: clamp(20px, 3vw, 38px); }
+.batla-home #batla-featured .product-item .picture { aspect-ratio: 4 / 4.6; border-radius: 48% 48% 8px 8px / 31% 31% 8px 8px; background: #f0ddd6; }
+.batla-home #batla-featured .product-item .picture img { object-fit: cover; }
+.batla-home #batla-featured .product-item .details { min-height: 160px; padding: 8px 12px 14px; border-radius: 0 0 12px 12px; background: #fffaf7; }
+.batla-home #batla-featured .product-item .product-title { min-height: 2.4em; text-align: center; }
+.batla-home #batla-featured .product-item .prices { text-align: center; }
+.batla-home #batla-featured .product-item .buttons { justify-content: center; }
+
+@media (max-width: 900px) {
+  .batla-home .batla-hero { min-height: min(760px, calc(100svh - 66px)); }
+  .batla-hero__copy { width: 58%; }
+  .batla-home .florea-bouquet-builder { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .florea-bouquet-builder__scene img { min-height: 360px; }
+}
+@media (max-width: 700px) {
+  .batla-header .batla-navbar { min-height: 66px; }
+  .batla-home .batla-hero { min-height: min(760px, calc(100svh - 66px)); grid-template-columns: 1fr; grid-template-rows: 1fr; }
+  .batla-hero__image { position: absolute; inset: 0; width: 100%; height: 100%; object-position: 34% center; }
+  .batla-home .batla-hero::after { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: rgb(229 196 192 / .10); }
+  .batla-hero__copy { grid-column: 1; align-self: end; width: 100%; padding: 36px 24px 88px; }
+  .batla-hero__copy h1 { font-size: clamp(2.6rem, 10vw, 4.5rem); }
+  .batla-home .home-page-category-grid .item-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px 16px; }
+  .batla-home .florea-bouquet-builder { grid-template-columns: 1fr; gap: 24px; }
+  .florea-bouquet-builder__intro, .florea-bouquet-builder__scene, .florea-bouquet-builder__finish { grid-column: 1; grid-row: auto; }
+  .florea-bouquet-builder__scene { grid-row: 1; border-radius: 42% 12px 12px 12px; }
+  [dir="rtl"] .florea-bouquet-builder__scene { border-radius: 12px 42% 12px 12px; }
+  .florea-bouquet-builder__scene img { min-height: 0; aspect-ratio: 1.2 / 1; }
+  .florea-bouquet-builder__intro h2 { max-width: 15ch; }
+  .florea-bouquet-builder__moments { display: grid; grid-template-columns: 1fr 1fr; }
+  .batla-home #batla-featured { padding-inline: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .batla-home .batla-category-card .picture,
+  .batla-home .batla-category-card .picture img { transition: none; }
+}
+
+/* One continuous warm cream canvas across every homepage section. */
+body:has(.batla-home),
+.master-wrapper-page:has(.batla-home),
+.master-wrapper-content:has(.batla-home),
+.batla-home,
+.batla-home__content { background-color: #fbf6f2; }
+.master-wrapper-content:has(.batla-home) { padding-block-end: 0; }
+.batla-home .bloom-home-categories,
+.batla-home #batla-featured { background-color: #fbf6f2; }
+
+/* A soft footer shade separates it from the continuous homepage canvas. */
+body:has(.batla-home) .footer { background-color: #f7f0e9; }
+
+/* An editorial pause for living plants, set on the same warm home canvas. */
+.floraste-green-story {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr);
+  align-items: center;
+  gap: clamp(34px, 6vw, 100px);
+  padding-block: clamp(12px, 3vw, 38px);
+  color: #302b2a;
+}
+.floraste-green-story__scene {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  padding: 0 16px 0 0;
+}
+.floraste-green-story__scene::before {
+  content: "";
+  position: absolute;
+  inset: -16px 0 44px 16px;
+  border: 1px solid #c4a070;
+  border-radius: 2px 42% 2px 2px / 2px 22% 2px 2px;
+  pointer-events: none;
+}
+.floraste-green-story__scene img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: clamp(390px, 39vw, 590px);
+  object-fit: cover;
+  object-position: 39% center;
+  border-radius: 2px 42% 2px 2px / 2px 22% 2px 2px;
+}
+.floraste-green-story__scene figcaption {
+  margin-block-start: 18px;
+  color: #66745f;
+  font-family: var(--bloom-font-heading);
+  font-size: clamp(1.08rem, 1.45vw, 1.4rem);
+  font-style: italic;
+  letter-spacing: .015em;
+}
+.floraste-green-story__copy { max-width: 540px; padding-block: 22px; }
+.floraste-green-story__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 0 0 32px;
+  color: #63745e;
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+}
+.floraste-green-story__eyebrow::before { content: ""; width: 48px; height: 1px; background: #bd985f; }
+.floraste-green-story h2 {
+  margin: 0;
+  color: #342b2d;
+  font-family: var(--bloom-font-heading);
+  font-size: clamp(3rem, 5vw, 5.6rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+  line-height: .98;
+}
+.floraste-green-story h2 em { color: #66765f; font-weight: 400; }
+.floraste-green-story__text {
+  max-width: 43ch;
+  margin: clamp(26px, 3vw, 42px) 0 32px;
+  color: #6b5a58;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  line-height: 1.85;
+}
+.floraste-green-story__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  min-height: 55px;
+  padding: 8px 10px 8px 25px;
+  border: 1px solid #52654e;
+  border-radius: 999px;
+  background: #52654e;
+  color: #fffaf5;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color .25s ease, color .25s ease, transform .25s ease;
+}
+.floraste-green-story__link span {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgb(255 250 245 / .55);
+  border-radius: 50%;
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.floraste-green-story__link:hover,
+.floraste-green-story__link:focus-visible {
+  background: #344632;
+  color: #fffaf5;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+.floraste-green-story__link:focus-visible { outline: 2px solid #b28b5b; outline-offset: 4px; }
+[dir="rtl"] .floraste-green-story__scene { padding: 0 0 0 16px; }
+[dir="rtl"] .floraste-green-story__scene::before {
+  inset: -16px 16px 44px 0;
+  border-radius: 42% 2px 2px 2px / 22% 2px 2px 2px;
+}
+[dir="rtl"] .floraste-green-story__scene img { border-radius: 42% 2px 2px 2px / 22% 2px 2px 2px; }
+[dir="rtl"] .floraste-green-story__eyebrow { letter-spacing: .02em; }
+[dir="rtl"] .floraste-green-story__link { padding: 8px 25px 8px 10px; }
+@media (max-width: 760px) {
+  .floraste-green-story { grid-template-columns: 1fr; gap: 20px; }
+  .floraste-green-story__scene img { height: auto; aspect-ratio: 1.2 / 1; }
+  .floraste-green-story__copy { padding-block: 12px; }
+  .floraste-green-story__eyebrow { margin-bottom: 22px; }
+  .floraste-green-story h2 { font-size: clamp(2.8rem, 9vw, 4.8rem); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .floraste-green-story__link { transition: none; }
+}
+
+
+.floraste-scroll-art {
+  position: fixed;
+  z-index: 30;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  --butterfly-x: -240px;
+  --butterfly-y: -240px;
+}
+.floraste-scroll-art__butterfly {
+  position: absolute;
+  display: block;
+  width: clamp(70px, 7vw, 112px);
+  aspect-ratio: 1;
+  pointer-events: none;
+  perspective: 280px;
+}
+.floraste-scroll-art > .floraste-scroll-art__butterfly {
+  transform-origin: 49% 62%;
+  transform: translate3d(var(--butterfly-x), var(--butterfly-y), 0);
+  transition: transform .65s cubic-bezier(.2,.75,.27,1), opacity .3s;
+  opacity: 0;
+}
+.floraste-scroll-art:is(.is-flying, .is-perched) > .floraste-scroll-art__butterfly { opacity: 1; }
+.floraste-scroll-art.on-footer > .floraste-scroll-art__butterfly {
+  transform: translate3d(var(--butterfly-x), var(--butterfly-y), 0);
+}
+.floraste-butterfly-landing { position: relative; }
+.floraste-butterfly-landing .floraste-scroll-art__butterfly {
+  left: var(--perch-left);
+  top: var(--perch-top);
+  width: clamp(70px, 7vw, 112px);
+  transform: translateY(-62%);
+}
+
+@media (prefers-reduced-motion: reduce) { .floraste-scroll-art { display: none; } }
+
+/* A new, full-width botanical sign-in page. The rose and falling petals are real photo assets. */
+.html-login-page body { background: #f7f0e9; }
+.html-login-page .master-wrapper-page { min-height: 100svh; background: #f7f0e9; }
+.html-login-page .master-wrapper-content { width: 100%; max-width: none; padding-inline: 0; }
+.html-login-page .page.login-page,
+.html-login-page .page.login-page > .page-body { width: 100%; max-width: none; margin: 0; padding: 0; }
+.html-login-page .florea-login--bloom { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(360px,.85fr); align-items: center; width: 100vw; max-width: none; min-height: calc(100svh - 76px); margin-inline: calc(50% - 50vw); padding: clamp(30px,5vw,76px) clamp(26px,8vw,132px); overflow: hidden; direction: ltr; background: radial-gradient(ellipse at 28% 55%,#efd2ca 0,transparent 42%),linear-gradient(112deg,#f8eee7 0%,#f4e2db 54%,#f8f1eb 100%); animation: floraste-login-enter .65s ease-out both; }
+.html-login-page .florea-login--bloom::before { content: ""; position: absolute; z-index: 0; inset: 0 auto 0 0; width: 54%; pointer-events: none; background: radial-gradient(ellipse at 48% 54%,rgb(157 71 91 / .12),transparent 58%); }
+.html-login-page .florea-login__bloom { position: absolute; z-index: 1; inset: 0; overflow: hidden; pointer-events: none; }
+.html-login-page .florea-login__bloom-halo { position: absolute; left: 28%; top: 51%; width: min(47vw,690px); aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle,rgb(232 170 181 / .34),rgb(206 126 143 / .12) 45%,transparent 72%); opacity: 0; scale: .68; transition: opacity 1.8s ease,scale 3s cubic-bezier(.2,.72,.18,1); }
+.html-login-page .florea-login__bloom-ground { position: absolute; left: 28%; top: 79%; width: min(33vw,440px); height: 74px; translate: -50% -50%; border-radius: 50%; background: radial-gradient(ellipse,rgb(82 39 47 / .22),transparent 72%); opacity: 0; filter: blur(12px); transition: opacity 1.8s .5s ease; }
+.html-login-page .florea-login__bloom-rose { position: absolute; left: 28%; top: 50%; width: clamp(360px,48vw,700px); aspect-ratio: 1; translate: -50% -50%; }
+.html-login-page .florea-login__bloom-rose img { display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; clip-path: circle(0% at 50% 50%); transform: scale(.58) rotate(-9deg); filter: blur(7px) drop-shadow(0 20px 25px rgb(91 40 51 / .19)); transition: opacity 1.4s ease,clip-path 3.2s cubic-bezier(.2,.72,.18,1),transform 3.6s cubic-bezier(.2,.72,.18,1),filter 2.8s ease; }
+.html-login-page .florea-login__bloom-rose.is-open img { opacity: 1; clip-path: circle(72% at 50% 50%); transform: scale(1) rotate(0); filter: blur(0) drop-shadow(0 24px 28px rgb(91 40 51 / .18)); }
+.html-login-page .florea-login__bloom.is-falling .florea-login__bloom-halo { opacity: 1; scale: 1; }
+.html-login-page .florea-login__bloom.is-falling .florea-login__bloom-ground { opacity: 1; }
+@keyframes floraste-login-enter { from { opacity: 0; } to { opacity: 1; } }
+.html-login-page .florea-login--bloom .customer-blocks { position: relative; z-index: 3; grid-column: 2; justify-self: center; display: flex; flex-direction: column; gap: 20px; width: min(100%,450px); margin: 0; padding: clamp(30px,4vw,48px); border: 1px solid #e8d8ce; border-inline-start: 4px solid #a24b60; border-radius: 8px 28px 8px 28px; color: #3e3034; background: #fffaf5; box-shadow: 0 26px 60px rgb(85 47 52 / .12); }
+html.html-login-page[dir="rtl"] .florea-login--bloom .customer-blocks { direction: rtl; }
+.html-login-page .florea-login--bloom .returning-wrapper,.html-login-page .florea-login--bloom .new-wrapper { min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; }
+.html-login-page .florea-login--bloom .new-wrapper { gap: 10px; }
+.html-login-page .florea-login--bloom .florea-login__intro { text-align: start; }
+.html-login-page .florea-login--bloom .florea-login__intro h1 { margin: 0 0 8px; color: #482e37; font: 500 clamp(2rem,3vw,2.65rem)/1.12 var(--bloom-font-heading); }
+.html-login-page .florea-login--bloom .florea-login__intro p { margin: 0 0 23px; color: #79686b; font-size: 1rem; }
+.html-login-page .florea-login--bloom .form-fields { display: grid; gap: 14px; }
+.html-login-page .florea-login--bloom .inputs { margin: 0; }
+.html-login-page .florea-login--bloom .inputs:not(.reversed) { flex-direction: column; align-items: stretch; gap: 7px; }
+.html-login-page .florea-login--bloom .inputs:not(.reversed)>label { width: auto; color: #58464a; text-align: start; }
+.html-login-page .florea-login--bloom .login-password { flex: none; width: 100%; }
+.html-login-page .florea-login--bloom .login-password input:not([type=checkbox]):not([type=hidden]) { flex: 1 1 0; width: 100%; height: 50px; }
+.html-login-page .florea-login--bloom input:not([type=checkbox]):not([type=hidden]) { flex: 0 0 50px; width: 100%; height: 50px; min-height: 50px; box-sizing: border-box; padding-inline: 15px; border: 1px solid #dfcec5; border-radius: 10px; color: #3e3034; background: #fff; box-shadow: none; }
+.html-login-page .florea-login--bloom input::placeholder { color: #907e81; opacity: 1; }
+.html-login-page .florea-login--bloom input:focus-visible { outline: 2px solid #b56a7c; outline-offset: 2px; }
+.html-login-page .florea-login--bloom input:-webkit-autofill,.html-login-page .florea-login--bloom input:-webkit-autofill:hover,.html-login-page .florea-login--bloom input:-webkit-autofill:focus { -webkit-text-fill-color: #3e3034; -webkit-box-shadow: 0 0 0 1000px #fff inset; caret-color: #3e3034; }
+.html-login-page .florea-login--bloom .password-eye { color: #765d64; }
+.html-login-page .florea-login--bloom .inputs.reversed { display: flex; align-items: center; gap: 8px; color: #59474b; font-size: .9rem; }
+.html-login-page .florea-login--bloom .inputs.reversed label { color: inherit; }
+.html-login-page .florea-login--bloom #RememberMe { accent-color: #9a4a5c; }
+.html-login-page .florea-login--bloom .forgot-password { margin-inline-start: auto; }
+.html-login-page .florea-login--bloom .forgot-password a,.html-login-page .florea-login--bloom .florea-login__signup a { color: #8c4153; text-decoration: underline; }
+.html-login-page .florea-login--bloom .returning-wrapper .buttons { justify-content: flex-start; gap: 10px; }
+.html-login-page .florea-login--bloom .login-button { width: 100%; min-height: 52px; border: 0; border-radius: 999px; color: #fff; background: linear-gradient(135deg,#a84963,#87344e); box-shadow: 0 10px 20px rgb(135 52 78 / .2); }
+.html-login-page .florea-login--bloom .login-button:hover { color: #fff; background: #7d2e48; }
+.html-login-page .florea-login--bloom .florea-login__signup { margin: 0; color: #6e5c60; text-align: start; font-size: .9rem; }
+.html-login-page .florea-login--bloom .florea-login__checkout-actions { display: grid; gap: 10px; }
+.html-login-page .florea-login--bloom .florea-login__checkout-actions .florea-login__signup { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.html-login-page .florea-login--bloom .florea-login__guest-option { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; color: #79686b; font-size: .88rem; }
+.html-login-page .florea-login--bloom .florea-login__guest-option a { color: #8c4153; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.html-login-page .florea-login--bloom .florea-login__signature { width: 114px; height: auto; max-width: 100%; margin: 4px 0 0; opacity: .9; }
+.html-login-page .florea-login--bloom :is(.field-validation-error,.message-error) { color: #a8323e; }
+@media (max-width: 820px) {
+  .html-login-page .florea-login--bloom { display: flex; flex-direction: column; justify-content: flex-end; min-height: max(860px,calc(100svh - 66px)); padding: 350px 16px 32px; }
+  .html-login-page .florea-login--bloom .customer-blocks { width: min(100%,480px); margin: 0 auto; padding: 28px 22px; }
+  .html-login-page .florea-login__bloom-rose { left: 50%; top: 190px; width: min(86vw,420px); }
+  .html-login-page .florea-login__bloom-halo { left: 50%; top: 205px; width: min(95vw,470px); }
+  .html-login-page .florea-login__bloom-ground { left: 50%; top: 315px; width: min(68vw,330px); }
+}
+@media (max-width: 430px) { .html-login-page .florea-login--bloom { padding-inline: 12px; } .html-login-page .florea-login--bloom .customer-blocks { padding: 24px 18px; } }
+/* Login refinement: a gradual, natural rose bloom, larger falling petals, and a more compact form. */
+.html-login-page .florea-login__bloom-rose { left: 28%; top: 51%; width: clamp(360px,42vw,610px); aspect-ratio: 1; translate: -50% -50%; }
+.html-login-page .florea-login__bloom-rose img.rose-frame { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; opacity: 0; clip-path: none; transform: scale(.96); filter: drop-shadow(0 22px 27px rgb(91 40 51 / .17)); transition: opacity .62s ease,transform .9s cubic-bezier(.2,.65,.25,1); }
+.html-login-page .florea-login__bloom-rose img.rose-frame.is-active { opacity: 1; transform: scale(1); }
+.html-login-page .florea-login__bloom-rose.is-opening { animation: floraste-login-bloom-breathe 5.4s cubic-bezier(.2,.7,.25,1) both; }
+@keyframes floraste-login-bloom-breathe { 0% { scale: .965; } 100% { scale: 1; } }
+.html-login-page .florea-login--bloom .customer-blocks { gap: 12px; padding: clamp(23px,3vw,34px); border-inline-start: 1px solid #e8d8ce; }
+.html-login-page .florea-login--bloom .florea-login__intro h1 { margin-bottom: 6px; }
+.html-login-page .florea-login--bloom .florea-login__intro p { margin-bottom: 15px; }
+.html-login-page .florea-login--bloom .form-fields { gap: 10px; }
+.html-login-page .florea-login--bloom .login-password input:not([type=checkbox]):not([type=hidden]) { height: 46px; }
+.html-login-page .florea-login--bloom input:not([type=checkbox]):not([type=hidden]) { flex-basis: 46px; height: 46px; min-height: 46px; }
+.html-login-page .florea-login--bloom .login-button { min-height: 48px; }
+.html-login-page .florea-login--bloom .florea-login__signature { width: 92px; margin-top: 0; }
+@media (max-width: 820px) {
+  .html-login-page .florea-login__bloom-rose { left: 50%; top: 190px; width: min(86vw,420px); }
+  .html-login-page .florea-login__bloom-halo { left: 50%; top: 205px; width: min(95vw,470px); }
+  .html-login-page .florea-login__bloom-ground { left: 50%; top: 315px; width: min(68vw,330px); }
+  .html-login-page .florea-login--bloom .customer-blocks { padding: 22px 18px; }
+}
+@media (max-width: 430px) { .html-login-page .florea-login--bloom { padding-inline: 12px; } .html-login-page .florea-login--bloom .customer-blocks { padding: 20px 16px; } }
+/* Floraste garden hero: full-bleed rose arch, centered welcome, and a soft path into the shop. */
+.batla-home .batla-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  width: 100vw;
+  max-width: none;
+  min-height: max(620px, calc(100svh - var(--florea-header-height, 76px)));
+  margin-inline: calc(50% - 50vw);
+  overflow: hidden;
+  border-radius: 0;
+  background: #ead2ca;
+  color: #4b303b;
+}
+.batla-home .batla-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgb(251 246 242 / .78) 0%, rgb(251 246 242 / .58) 24%, rgb(251 246 242 / .16) 55%, transparent 74%),
+    linear-gradient(180deg, rgb(49 30 34 / .12), transparent 23%, transparent 72%, rgb(49 30 34 / .14));
+}
+.batla-home .batla-hero__image {
+  position: absolute;
+  z-index: 0;
+  inset: -3% 0;
+  width: 100%;
+  height: 106%;
+  object-fit: cover;
+  object-position: center 52%;
+  mask-image: none;
+  transform: scale(1.035) translateY(var(--hero-parallax-y, 0px));
+  animation: floraste-garden-image-enter 1.4s ease-out both;
+  will-change: transform;
+}
+.batla-home .batla-hero__copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(12px, 1.7vw, 22px);
+  width: min(100%, 880px);
+  margin: 0 auto;
+  padding: clamp(72px, 9vw, 116px) 24px clamp(126px, 13vw, 166px);
+  text-align: center;
+  animation: floraste-hero-copy-in .85s .18s ease-out both;
+}
+.batla-home .batla-hero__eyebrow {
+  margin: 0;
+  padding: 8px 17px;
+  border: 1px solid rgb(87 107 83 / .22);
+  border-radius: 999px;
+  color: #556c50;
+  background: rgb(251 246 242 / .58);
+  font-size: .76rem;
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  backdrop-filter: blur(7px);
+}
+[dir="rtl"] .batla-home .batla-hero__eyebrow { letter-spacing: .04em; }
+.batla-home .batla-hero__copy h1 {
+  max-width: 13ch;
+  margin: 0;
+  color: #482c38;
+  font: 500 clamp(3rem, 6.7vw, 6.3rem)/.98 var(--bloom-font-heading);
+  letter-spacing: -.025em;
+  text-wrap: balance;
+  text-shadow: 0 2px 22px rgb(251 246 242 / .55);
+  animation: floraste-hero-copy-in .85s .34s ease-out both;
+}
+[dir="rtl"] .batla-home .batla-hero__copy h1 { letter-spacing: 0; line-height: 1.18; }
+.batla-home .batla-hero__copy h1::after {
+  width: 86px;
+  height: 2px;
+  margin: 20px auto 0;
+  background: #aeb68d;
+}
+.batla-home .batla-hero__summary {
+  max-width: 42ch;
+  margin: 0;
+  color: #55464a;
+  font-size: clamp(1.05rem, 1.55vw, 1.3rem);
+  line-height: 1.7;
+  text-shadow: 0 1px 16px rgb(251 246 242 / .75);
+  animation: floraste-hero-copy-in .85s .52s ease-out both;
+}
+.batla-home .batla-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 6px;
+  animation: floraste-hero-copy-in .85s .72s ease-out both;
+}
+.batla-home .batla-hero__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 190px;
+  min-height: 52px;
+  padding: 12px 25px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+  transition: transform .25s ease, background-color .25s ease, box-shadow .25s ease, color .25s ease;
+}
+.batla-home .batla-hero__button:hover { transform: translateY(-2px); }
+.batla-home .batla-hero__button:focus-visible { outline: 3px solid #a96a7a; outline-offset: 4px; }
+.batla-home .batla-hero__button--garden {
+  color: #fffaf5;
+  background: #566b51;
+  box-shadow: 0 12px 26px rgb(48 65 43 / .22);
+}
+.batla-home .batla-hero__button--garden:hover { color: #fffaf5; background: #40563c; }
+.batla-home .batla-hero__button--shop {
+  border-color: rgb(117 62 75 / .55);
+  color: #713d4b;
+  background: rgb(251 246 242 / .78);
+  backdrop-filter: blur(7px);
+}
+.batla-home .batla-hero__button--shop:hover { color: #fffaf5; background: #713d4b; }
+.batla-home .batla-hero__petals { position: absolute; z-index: 3; inset: 0; overflow: hidden; pointer-events: none; }
+.batla-home .batla-hero__petal {
+  position: absolute;
+  width: clamp(34px, 4.5vw, 64px);
+  height: auto;
+  opacity: .78;
+  filter: drop-shadow(0 4px 9px rgb(91 48 57 / .18));
+  animation: floraste-hero-petal-drift var(--petal-duration, 9s) ease-in-out var(--petal-delay, 0s) infinite;
+}
+.batla-home .batla-hero__petal.petal-one { left: 12%; top: 17%; --petal-drift: 34px; --petal-duration: 10.5s; --petal-delay: -3s; }
+.batla-home .batla-hero__petal.petal-two { right: 13%; top: 24%; --petal-drift: -46px; --petal-duration: 11.5s; --petal-delay: -6s; }
+.batla-home .batla-hero__petal.petal-three { left: 21%; bottom: 22%; --petal-drift: 48px; --petal-duration: 9.5s; --petal-delay: -5s; }
+.batla-home .batla-hero__petal.petal-four { right: 22%; bottom: 17%; --petal-drift: -38px; --petal-duration: 12s; --petal-delay: -2s; }
+.batla-home .batla-hero__scroll {
+  z-index: 5;
+  bottom: clamp(48px, 6vw, 76px);
+  color: #593c46;
+  background: rgb(251 246 242 / .78);
+  box-shadow: 0 5px 18px rgb(72 44 56 / .12);
+}
+.batla-home .batla-hero__wave {
+  position: absolute;
+  z-index: 4;
+  inset: auto 0 -1px;
+  display: block;
+  width: 100%;
+  height: clamp(54px, 7vw, 104px);
+  pointer-events: none;
+}
+.batla-home .batla-hero__wave path { fill: #fbf6f2; }
+@keyframes floraste-garden-image-enter {
+  from { opacity: .55; transform: scale(1.065) translateY(var(--hero-parallax-y, 0px)); }
+  to { opacity: 1; transform: scale(1.035) translateY(var(--hero-parallax-y, 0px)); }
+}
+@keyframes floraste-hero-copy-in {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes floraste-hero-petal-drift {
+  0%,100% { transform: translate3d(0,-12px,0) rotate(-14deg); }
+  50% { transform: translate3d(var(--petal-drift),38px,0) rotate(30deg); }
+}
+@media (max-width: 900px) {
+  .batla-home .batla-hero { min-height: max(620px, calc(100svh - var(--florea-header-height, 66px))); }
+  .batla-home .batla-hero__image { object-position: center 50%; }
+  .batla-home .batla-hero__copy { width: min(100%, 760px); }
+}
+@media (max-width: 700px) {
+  .batla-home .batla-hero { min-height: max(620px, calc(100svh - var(--florea-header-height, 66px))); }
+  .batla-home .batla-hero__copy { gap: 14px; padding: 68px 20px 128px; }
+  .batla-home .batla-hero__eyebrow { font-size: .68rem; }
+  .batla-home .batla-hero__copy h1 { max-width: 12ch; font-size: clamp(2.6rem, 11vw, 4.4rem); }
+  .batla-home .batla-hero__summary { max-width: 30ch; font-size: 1rem; }
+  .batla-home .batla-hero__actions { flex-direction: column; width: min(100%, 330px); }
+  .batla-home .batla-hero__button { width: 100%; min-height: 50px; }
+  .batla-home .batla-hero__scroll { bottom: 44px; }
+  .batla-home .batla-hero__wave { height: 58px; }
+  .batla-home .batla-hero__petal { width: 36px; }
+  .batla-home .batla-hero__petal.petal-one { left: 7%; top: 14%; }
+  .batla-home .batla-hero__petal.petal-two { right: 6%; top: 22%; }
+  .batla-home .batla-hero__petal.petal-three { left: 5%; bottom: 20%; }
+  .batla-home .batla-hero__petal.petal-four { right: 7%; bottom: 16%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .batla-home .batla-hero__image,
+  .batla-home .batla-hero__copy,
+  .batla-home .batla-hero__eyebrow,
+  .batla-home .batla-hero__summary,
+  .batla-home .batla-hero__actions,
+  .batla-home .batla-hero__petal,
+  .batla-home .batla-hero__button { animation: none; transition: none; }
+}
+/* Keep the single hero message centered even with the legacy two-column layout. */
+.batla-home .batla-hero { grid-template-columns: minmax(0, 1fr); }
+
+
+.batla-home .batla-hero {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+}
+.batla-home .batla-hero__copy {
+  grid-area: 1 / 1;
+  place-self: center;
+  padding-block: 48px 90px;
+}
+.batla-home .batla-hero__copy h1 {
+  max-width: 18ch;
+  font-size: clamp(2.6rem, 5.5vw, 5.8rem);
+}
+.batla-home .batla-hero__petals { z-index: 2; }
+.batla-home .batla-hero__copy { z-index: 3; }
+.batla-home .batla-hero__petal {
+  width: clamp(19px, 2.7vw, 39px);
+  opacity: 0;
+  animation: none;
+}
+.batla-home .batla-hero__petal.petal-one { inset: 10% auto auto 22%; }
+.batla-home .batla-hero__petal.petal-two { inset: 13% 20% auto auto; }
+.batla-home .batla-hero__petal.petal-three { inset: 24% auto auto 12%; }
+.batla-home .batla-hero__petal.petal-four { inset: 22% 10% auto auto; }
+@media (prefers-reduced-motion: reduce) {
+  .html-login-page .florea-login--bloom,
+  .html-login-page .florea-login__bloom-rose.is-opening {
+    animation: none;
+  }
+  .html-login-page .florea-login__bloom-rose img.rose-frame {
+    transition: none;
+  }
+}
+
+.batla-home .batla-hero__image {
+  filter: saturate(1.28) contrast(1.09);
+}
+.batla-home .batla-hero::before {
+  background: radial-gradient(ellipse at 50% 46%, rgb(251 246 242 / .49), rgb(251 246 242 / .26) 32%, transparent 69%);
+}
+.batla-home .batla-hero__petals {
+  position: fixed;
+  inset: 0 0 auto;
+  overflow: visible;
+  z-index: 6;
+}
+.batla-home .batla-hero__petal {
+  width: clamp(26px, 3.3vw, 57px);
+  filter: saturate(1.45) contrast(1.14) drop-shadow(0 3px 5px rgb(92 38 54 / .34));
+}
+.batla-home .batla-hero__petal:nth-child(3n) {
+  width: clamp(23px, 2.6vw, 45px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .batla-home .batla-hero__petals { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floraste-butterfly-landing .floraste-scroll-art__butterfly { display: none; }
+}
+
+.floraste-scroll-art > .floraste-scroll-art__butterfly {
+  height: auto;
+  transition: opacity .3s ease;
+}
+.floraste-scroll-art.is-flying:not(.on-footer) > .floraste-scroll-art__butterfly {
+  animation: floraste-butterfly-glide .55s ease-in-out infinite alternate;
+}
+@keyframes floraste-butterfly-glide {
+  from { rotate: -3deg; scale: .94 1; }
+  to { rotate: 3deg; scale: 1 1; }
+}

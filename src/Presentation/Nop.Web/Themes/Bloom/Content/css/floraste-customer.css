@@ -1,0 +1,93 @@
+.floraste-occasions {
+  --occasion-paper: #fbf6f2;
+  --occasion-ink: #722b40;
+  margin-block: clamp(48px, 7vw, 104px);
+  overflow: hidden;
+  background: var(--occasion-paper);
+  border-block-start: 0;
+  color: var(--occasion-ink);
+}
+.floraste-occasions__cards { padding: clamp(22px, 4vw, 56px); }
+.floraste-occasions h2 {
+  margin: 0 0 22px;
+  color: var(--occasion-ink);
+  font-family: var(--bloom-font-heading);
+  font-size: clamp(1.65rem, 3.2vw, 3.1rem);
+}
+.floraste-occasions h2::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 1px;
+  margin-block-start: 10px;
+  background: #ba945d;
+}
+.floraste-occasions__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2.6vw, 38px); }
+.floraste-occasions__grid > .floraste-occasions__photo-card {
+  display: grid;
+  padding: 8px 8px 10px;
+  background: #fff8f0;
+  box-shadow: 0 5px 13px #56362c29;
+  color: inherit;
+  font-family: var(--bloom-font-heading);
+  font-size: clamp(1rem, 1.6vw, 1.5rem);
+  text-align: center;
+  rotate: -4deg;
+
+}
+.floraste-occasions__grid > .floraste-occasions__photo-card:nth-child(2) { rotate: 3deg; }
+.floraste-occasions__grid > .floraste-occasions__photo-card:nth-child(3) { rotate: -3deg; }
+
+.floraste-occasions__photo-card { margin: 0; }
+.floraste-occasions__grid img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; display: block; margin-bottom: 8px; }
+.floraste-occasions__photo-card figcaption { padding: 1px 2px 0; }
+.batla-home .floraste-occasions .floraste-occasions__atelier { display: grid; grid-template-columns: 1.15fr 1fr; gap: 0; padding: 0; margin: 0; align-items: stretch; }
+.floraste-occasions__workbench-paper {
+  position: relative;
+  min-height: 300px;
+  margin: clamp(12px, 2vw, 24px);
+  padding: 8px 8px 15px;
+  background: linear-gradient(145deg, #fffaf3, #f4e7db 72%, #ecd9cc);
+  clip-path: polygon(0 1%, 8% 1.8%, 17% .7%, 26% 1.5%, 36% .7%, 47% 1.4%, 58% .6%, 70% 1.6%, 81% .8%, 91% 1.7%, 100% .8%, 99.4% 14%, 100% 28%, 99.2% 42%, 100% 56%, 99.1% 69%, 100% 82%, 98.8% 95%, 96% 96%, 93% 94%, 90% 97%, 86% 95%, 82% 98%, 78% 95%, 74% 97%, 69% 95%, 65% 98%, 60% 95%, 56% 97%, 51% 95%, 46% 98%, 41% 95%, 36% 97%, 31% 95%, 26% 98%, 21% 95%, 16% 97%, 11% 95%, 6% 97%, 0 94%);
+  filter: drop-shadow(0 10px 12px #5b40332e);
+}
+.floraste-occasions__workbench { width: 100%; height: 100%; min-height: 280px; object-fit: cover; display: block; clip-path: polygon(0 0, 100% 0, 100% 92%, 98% 94%, 95% 93%, 92% 96%, 88% 94%, 84% 97%, 80% 94%, 76% 96%, 72% 94%, 67% 97%, 63% 94%, 58% 96%, 54% 94%, 49% 97%, 45% 94%, 40% 96%, 35% 93%, 30% 96%, 25% 94%, 20% 97%, 15% 94%, 10% 96%, 5% 93%, 0 95%); }
+.floraste-occasions__details { padding: clamp(22px, 3.5vw, 52px); text-align: start; }
+.floraste-occasions__steps { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; margin: 0 0 56px; list-style: none; text-align: center; }
+.floraste-occasions__steps li { padding: 5px 7px; font-family: var(--bloom-font-heading); }
+.floraste-occasions__steps li + li { border-inline-start: 1px solid #e3d1b7; }
+.floraste-occasions__steps span { display: grid; place-items: center; border: 1px solid #ba945d; border-radius: 50%; width: 29px; height: 29px; margin: 0 auto 8px; }
+.floraste-occasions__details .button-1 { display: table; margin-inline: auto; background: var(--occasion-ink); border-radius: 4px; color: white; }
+
+.account-page .page-body > :is(.fieldset, .section, .address-list, .order-list) { border: 1px solid #eadbd0; border-radius: 12px; padding: clamp(14px, 2.5vw, 30px); background: #fffaf5; }
+.account-page .page-title h1, .account-page .title, .block-account-navigation .title { color: #722b40; font-family: var(--bloom-font-heading); }
+.block-account-navigation { background: #faf1e9; border: 1px solid #eadbd0; border-radius: 12px; padding: 14px; }
+.block-account-navigation .list a { border-radius: 6px; padding: 9px 12px; }
+.block-account-navigation .list .active > a { background: #edd9dd; color: #722b40; }
+
+@media (max-width: 730px) {
+  .batla-home .floraste-occasions .floraste-occasions__atelier { grid-template-columns: 1fr; }
+  .floraste-occasions__workbench-paper { min-height: 0; aspect-ratio: 1.75; margin: 14px; }
+  .floraste-occasions__workbench { min-height: 0; height: 100%; aspect-ratio: 1.75; }
+}
+@media (max-width: 420px) {
+  .floraste-occasions__grid { gap: 7px; }
+  .floraste-occasions__grid > .floraste-occasions__photo-card { padding: 4px; font-size: .85rem; }
+}
+
+/* The photo itself carries realistic torn side fibers; keep its top and bottom straight. */
+.floraste-occasions__workbench-paper { padding: 0; background: #fbf6f2; clip-path: none; filter: drop-shadow(0 8px 12px #5b403324); aspect-ratio: 3 / 2; min-height: 0; }
+.floraste-occasions__workbench { clip-path: none; min-height: 0; }
+
+/* Match the torn photo margins to the section paper. */
+.floraste-occasions__workbench-paper { background: var(--occasion-paper); filter: drop-shadow(0 7px 9px #5b403323); }
+
+/* Reveal the section's exact paper color behind both torn photo edges. */
+.floraste-occasions__workbench { clip-path: polygon(1.5% 0, 98.5% 0, 98.4% 8%, 98.7% 17%, 98.3% 26%, 98.6% 36%, 98.3% 45%, 98.7% 56%, 98.4% 67%, 98.6% 77%, 98.3% 89%, 98.5% 100%, 1.5% 100%, 1.7% 89%, 1.4% 78%, 1.7% 68%, 1.3% 57%, 1.6% 47%, 1.3% 36%, 1.7% 25%, 1.4% 15%, 1.6% 7%); }
+
+/* The new image has transparent side margins, so the section color shows through. */
+.floraste-occasions__workbench { clip-path: none; }
+
+/* Show the torn photograph directly on the section, without a paper frame. */
+.floraste-occasions__workbench-paper { margin: 0; padding: 0; background: transparent; filter: none; box-shadow: none; }
+.floraste-occasions__workbench { display: block; background: transparent; filter: none; }

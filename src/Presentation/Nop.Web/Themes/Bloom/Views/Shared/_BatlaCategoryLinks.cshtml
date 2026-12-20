@@ -1,0 +1,13 @@
+@using Nop.Core.Domain.Catalog
+@using Nop.Web.Factories
+@inject ICatalogModelFactory catalogModelFactory
+
+<ul class="batla-category-links">
+    @foreach (var category in await catalogModelFactory.PrepareHomepageCategoryModelsAsync())
+    {
+        var url = await NopUrl.RouteGenericUrlAsync<Category>(new { SeName = category.SeName });
+        var current = string.Equals(Context.Request.Path.Value, url, StringComparison.OrdinalIgnoreCase);
+        <li><a href="@url" aria-current="@(current ? "page" : null)">@category.Name</a></li>
+    }
+</ul>
+

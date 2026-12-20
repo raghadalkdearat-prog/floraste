@@ -1,0 +1,55 @@
+@model FooterModel
+@using Nop.Core
+@using Nop.Core.Domain.Tax
+@inject IWorkContext workContext
+
+@{
+    var arabic = (await workContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+}
+<footer class="footer">
+    <section class="footer-upper batla-footer">
+        <div class="bloom-footer-about">
+            <a class="batla-wordmark" href="@Url.Content("~/")">
+                <img class="florea-logo" src="@Url.Content("~/images/floraste/logo.png")" alt="@(arabic ? "فلوراست" : "Floraste")" loading="lazy" />
+            </a>
+            <p class="florea-footer-tagline">@(arabic ? "كل زهرة تعبّر عنك" : "Every flower speaks for you")</p>
+        </div>
+        <nav aria-labelledby="batla-footer-shop">
+            <h2 id="batla-footer-shop">@(arabic ? "تسوّق" : "Shop")</h2>
+            <partial name="_BatlaCategoryLinks" />
+        </nav>
+        <nav aria-labelledby="batla-footer-service">
+            <h2 id="batla-footer-service">@(arabic ? "خدمة العملاء" : "Customer service")</h2>
+            <ul>
+                <li><a href="@Url.RouteUrl(NopRouteNames.General.CONTACT_US)">@T("ContactUs")</a></li>
+                <li><a href="@Url.RouteUrl(NopRouteNames.General.CUSTOMER_INFO)">@T("Account.MyAccount")</a></li>
+                <li><a href="@Url.RouteUrl(NopRouteNames.General.WISHLIST)">@T("Wishlist")</a></li>
+                <li><a href="@await NopUrl.RouteTopicUrlAsync("ShippingInfo")">@(arabic ? "الشحن والاسترجاع" : "Shipping and returns")</a></li>
+                <li><a href="@await NopUrl.RouteTopicUrlAsync("PrivacyInfo")">@(arabic ? "سياسة الخصوصية" : "Privacy policy")</a></li>
+                <li><a href="@await NopUrl.RouteTopicUrlAsync("ConditionsOfUse")">@(arabic ? "شروط الاستخدام" : "Terms of use")</a></li>
+            </ul>
+        </nav>
+    </section>
+    <section class="footer-lower">
+        <div class="footer-info">
+            <span class="footer-disclaimer">@T("Content.CopyrightNotice", DateTime.Now.Year, arabic ? "فلوراست" : "Floraste")</span>
+            @if (Model.DisplayTaxShippingInfoFooter)
+            {
+                var inclTax = await workContext.GetTaxDisplayTypeAsync() == TaxDisplayType.IncludingTax;
+                <span class="footer-tax-shipping">
+                    @T(inclTax ? "Footer.TaxShipping.InclTax" : "Footer.TaxShipping.ExclTax", await NopUrl.RouteTopicUrlAsync("shippinginfo"))
+                </span>
+            }
+        </div>
+        @if (!Model.HidePoweredByNopCommerce)
+        {
+            <div class="footer-powered-by">
+                @(arabic ? "يعمل بواسطة" : "Powered by")
+                <a href="@(OfficialSite.Main)" target="_blank" rel="noopener nofollow">nopCommerce</a>
+            </div>
+        }
+    </section>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.Footer, additionalData = Model })
+</footer>
+
+

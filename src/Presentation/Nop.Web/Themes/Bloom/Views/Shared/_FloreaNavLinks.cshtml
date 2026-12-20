@@ -1,0 +1,13 @@
+@{
+    var arabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var home = Url.Content("~/");
+    var about = await NopUrl.RouteTopicUrlAsync("AboutUs");
+    var contact = Url.RouteUrl(NopRouteNames.General.CONTACT_US);
+    var path = Context.Request.Path.Value?.TrimEnd('/');
+    var isHome = string.Equals(ViewContext.RouteData.Values["controller"] as string, "Home", StringComparison.OrdinalIgnoreCase);
+}
+<a href="@home" aria-current="@(isHome ? "page" : null)">@(arabic ? "الرئيسية" : "Home")</a>
+<a href="@Url.RouteUrl("FloreaShop")" aria-current="@(string.Equals(path, "/shop", StringComparison.OrdinalIgnoreCase) ? "page" : null)">@(arabic ? "المتجر" : "Shop")</a>
+<a href="@about" aria-current="@(string.Equals(path, about?.TrimEnd('/'), StringComparison.OrdinalIgnoreCase) ? "page" : null)">@(arabic ? "عن فلوراست" : "About us")</a>
+<a href="@contact" aria-current="@(string.Equals(path, contact?.TrimEnd('/'), StringComparison.OrdinalIgnoreCase) ? "page" : null)">@T("ContactUs")</a>
+

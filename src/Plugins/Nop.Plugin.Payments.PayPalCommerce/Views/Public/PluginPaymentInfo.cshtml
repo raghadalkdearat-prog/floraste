@@ -1,0 +1,42 @@
+@model Nop.Web.Models.Checkout.CheckoutPaymentInfoModel
+@inject Nop.Core.Domain.Directory.CurrencySettings CurrencySettings
+@inject Nop.Services.Directory.ICurrencyService CurrencyService
+
+@{
+    Layout = "~/Views/Shared/_ColumnsOne.cshtml";
+
+    NopHtml.AddTitleParts(T("PageTitle.Checkout").Text);
+}
+
+<div class="page checkout-page payment-info-page">
+    <div class="page-title">
+        <h1>@T("Checkout.PaymentInfo")</h1>
+    </div>
+    <div class="page-body checkout-data">
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutPaymentInfoTop, additionalData = Model })
+        <div class="payment-info-layout">
+        <div class="section payment-info">
+            <div class="info">
+                @if (CurrencySettings.PrimaryStoreCurrencyId > 0 &&
+                    string.Equals((await CurrencyService.GetCurrencyByIdAsync(CurrencySettings.PrimaryStoreCurrencyId))?.CurrencyCode, "JOD", StringComparison.OrdinalIgnoreCase))
+                {
+                    var arabic = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+                    <p>@(arabic ? "تُعرض أسعار الطلب بالدينار الأردني، ويُحصّل PayPal المبلغ بالدولار الأمريكي. ستشاهد المبلغ النهائي بالدولار قبل الموافقة على الدفع." : "Your order is priced in Jordanian dinars. PayPal charges in US dollars and shows the final USD amount before you approve payment.")</p>
+                }
+                @await Component.InvokeAsync(typeof(ButtonsViewComponent), new { widgetZone = "paypal_payment_info" })
+            </div>
+        </div>
+        <aside class="payment-totals-card" aria-label="@T("Checkout.OrderSummary")">
+            @await Component.InvokeAsync(typeof(OrderTotalsViewComponent), new { isEditable = false })
+        </aside>
+        </div>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.CheckoutPaymentInfoBottom, additionalData = Model })
+        <div class="section order-summary">
+            <h2 class="title">
+                @T("Checkout.OrderSummary")
+            </h2>
+            @{ Context.Items["FlorastePaymentTotalsInAside"] = true; }
+            @await Component.InvokeAsync(typeof(OrderSummaryViewComponent))
+        </div>
+    </div>
+</div>

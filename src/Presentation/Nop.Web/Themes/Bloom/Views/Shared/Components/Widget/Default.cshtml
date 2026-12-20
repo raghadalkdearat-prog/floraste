@@ -1,0 +1,5 @@
+@model List<RenderWidgetModel>
+@foreach (var widget in Model.Where(widget => widget.WidgetViewComponent.FullName != "Nop.Plugin.Widgets.Jotform.Components.WidgetJotformViewComponent"))
+{
+    @await Component.InvokeAsync(widget.WidgetViewComponent, widget.WidgetViewComponentArguments)
+}

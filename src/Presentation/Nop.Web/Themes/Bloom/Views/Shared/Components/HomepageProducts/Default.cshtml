@@ -1,0 +1,54 @@
+@model IList<ProductOverviewModel>
+@using Microsoft.AspNetCore.Mvc.ViewFeatures
+@inject Nop.Services.Catalog.IProductService productService
+@inject Nop.Web.Factories.IProductModelFactory productModelFactory
+@inject Nop.Services.Security.IAclService aclService
+@inject Nop.Services.Stores.IStoreMappingService storeMappingService
+
+@{
+    var dahlia = Model.Any(product => product.SeName == "batla-1-01")
+        ? await productService.GetProductBySkuAsync("BATLA-1-15")
+        : null;
+    var dahliaCard = dahlia is { Published: true, Deleted: false, VisibleIndividually: true } &&
+        await aclService.AuthorizeAsync(dahlia) && await storeMappingService.AuthorizeAsync(dahlia)
+        ? (await productModelFactory.PrepareProductOverviewModelsAsync(new[] { dahlia })).FirstOrDefault()
+        : null;
+}
+
+@if (Model.Count > 0)
+{
+    <section class="product-grid home-page-product-grid">
+        <h2 class="title">@(CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "مختارات فلوراست" : "Floraste picks")</h2>
+        <div class="item-grid">
+            @foreach (var featuredProduct in Model)
+            {
+                var item = featuredProduct.SeName == "batla-1-01" ? dahliaCard ?? featuredProduct : featuredProduct;
+                var photo = item.SeName switch
+                {
+                    "batla-1-01" => "red-rose-bouquet.jpg",
+                    "batla-2-01" => "tulip-candle-tray.jpg",
+                    "batla-3-01" => "monstera.jpg",
+                    _ => null
+                };
+                var cardViewData = new ViewDataDictionary(ViewData);
+                if ((item.SeName == "batla-1-15" || item.SeName == "batla-4-01") && item.PictureModels.FirstOrDefault()?.FullSizeImageUrl is { Length: > 0 } catalogImage)
+                {
+                    cardViewData["BatlaFeaturedImage"] = catalogImage;
+                }
+                else if (photo != null)
+                {
+                    cardViewData["BatlaFeaturedImage"] = Url.Content($"~/images/batla/featured/{photo}");
+                }
+
+                <div class="item-box">
+                    @await Html.PartialAsync("_ProductBox", item, cardViewData)
+                </div>
+            }
+        </div>
+    </section>
+}
+
+
+
+
+

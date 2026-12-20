@@ -1,0 +1,61 @@
+@using Nop.Core
+@inject IWorkContext workContext
+
+@{
+    var arabic = (await workContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    var example = arabic ? "مثلاً: باقة ورد أحمر أو توليب مع شمعة" : "For example: red roses or tulips with a candle";
+}
+<section class="batla-assistant" aria-labelledby="batla-assistant-title">
+    <div class="batla-assistant-content">
+    <h2 id="batla-assistant-title">@T("Batla.Assistant.Title")</h2>
+    <p class="batla-assistant-intro">@(arabic ? "احكِ لنا عن المناسبة وحدّد ميزانيتك لنقترح عليك باقات وهدايا بالزهور من فلوريا." : "Tell us the occasion and your budget for suggestions from our bouquets and flower gifts.")</p>
+    <form id="batla-suggest" data-price-locale="@(arabic ? "ar-JO" : "en-JO")" data-loading="@T("Batla.Assistant.Loading")" data-empty="@T("Batla.Assistant.Empty")" data-error="@T("Batla.Assistant.Error")" data-currency="@(arabic ? "د.أ" : "JOD")" action="@Url.Content("~/batla/suggest")">
+        <label>@T("Batla.Assistant.Request")
+            <input name="request" type="text" required maxlength="300" placeholder="@example">
+        </label>
+        <label>@T("Batla.Assistant.Budget")
+            <input name="budget" type="number" required min="0.01" step="0.01">
+        </label>
+        <button type="submit" class="button-1">@T("Batla.Assistant.Submit")</button>
+    </form>
+    <p id="batla-status" role="status"></p>
+    <ul id="batla-results"></ul>
+    </div>
+</section>
+<script asp-location="Footer">
+    const batlaAssistant = document.getElementById('batla-suggest');
+    document.querySelectorAll('.batla-occasions [data-occasion]').forEach(link => {
+        link.addEventListener('click', () => {
+            batlaAssistant.elements.request.value = link.dataset.occasion;
+            batlaAssistant.elements.budget.focus({ preventScroll: true });
+        });
+    });
+    batlaAssistant.addEventListener('submit', async function (event) {
+        event.preventDefault();
+        const status = document.getElementById('batla-status');
+        const results = document.getElementById('batla-results');
+        const button = this.querySelector('button');
+        button.disabled = true;
+        status.textContent = this.dataset.loading;
+        results.replaceChildren();
+        try {
+            const response = await fetch(this.action + '?' + new URLSearchParams(new FormData(this)));
+            if (!response.ok) throw new Error();
+            const products = await response.json();
+            status.textContent = products.length ? '' : this.dataset.empty;
+            for (const product of products) {
+                const item = document.createElement('li');
+                const link = document.createElement('a');
+                link.href = product.url;
+                link.textContent = product.name;
+                const amount = new Intl.NumberFormat(this.dataset.priceLocale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(product.price);
+                item.append(link, ' · ' + amount + ' ' + this.dataset.currency + ' · ' + product.description);
+                results.append(item);
+            }
+        } catch {
+            status.textContent = this.dataset.error;
+        } finally {
+            button.disabled = false;
+        }
+    });
+</script>

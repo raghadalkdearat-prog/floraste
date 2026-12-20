@@ -1,0 +1,68 @@
+
+@{
+    var storeName = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar" ? "فلوراست" : "Floraste";
+}
+<header class="header batla-header">
+    <a class="skip" href="#main">@T("Header.SkipNavigation.Text")</a>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderBefore })
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderMiddle })
+    <div class="header-upper header-lower bloom-mainbar">
+        <div class="bloom-container bloom-mainbar__inner batla-navbar">
+            <button type="button" class="bloom-menu-button" aria-controls="bloom-drawer" aria-expanded="false">
+                <span class="bloom-icon bloom-icon--menu" aria-hidden="true"></span>
+                <span class="bloom-sr">@T("Menu")</span>
+            </button>
+
+            <div class="header-logo">
+                <a class="batla-wordmark" href="@Url.Content("~/")">
+                    <img class="florea-logo" src="@Url.Content("~/images/floraste/logo.png")" alt="@storeName" />
+                </a>
+            </div>
+
+            <nav class="batla-header-nav" aria-label="@T("Menu")">
+                <partial name="_FloreaNavLinks" />
+            </nav>
+
+            <div class="batla-navbar__actions">
+                <div class="header-selectors-wrapper">
+                    @await Component.InvokeAsync(typeof(TaxTypeSelectorViewComponent))
+                    @await Component.InvokeAsync(typeof(CurrencySelectorViewComponent))
+                    @await Component.InvokeAsync(typeof(LanguageSelectorViewComponent))
+                    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderSelectors })
+                </div>
+                <details class="batla-navbar__search">
+                    <summary class="batla-navbar__search-button">
+                        <span class="bloom-icon bloom-icon--search" aria-hidden="true"></span>
+                        <span class="bloom-sr">@T("Search")</span>
+                    </summary>
+                    <div role="search" class="search-box store-search-box">
+                        @await Component.InvokeAsync(typeof(SearchBoxViewComponent))
+                    </div>
+                </details>
+                <div class="header-links-wrapper">
+                    @await Component.InvokeAsync(typeof(HeaderLinksViewComponent))
+                    @await Component.InvokeAsync(typeof(FlyoutShoppingCartViewComponent))
+                </div>
+            </div>
+        </div>
+    </div>
+    @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HeaderAfter })
+</header>
+<script asp-location="Footer">
+    (() => {
+        const search = document.querySelector('.batla-navbar__search');
+        search.addEventListener('toggle', () => {
+            if (search.open) search.querySelector('input[type="text"]').focus();
+        });
+        search.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            search.open = false;
+            search.querySelector('summary').focus();
+        });
+        document.addEventListener('pointerdown', event => {
+            if (!search.contains(event.target) && !event.target.closest('.ui-autocomplete')) search.open = false;
+        });
+    })();
+</script>
+
+

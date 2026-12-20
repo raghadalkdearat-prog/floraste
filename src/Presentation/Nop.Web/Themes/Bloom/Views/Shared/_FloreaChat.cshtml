@@ -1,0 +1,38 @@
+@inject Nop.Core.IWorkContext workContext
+@{
+    var arabic = (await workContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    var title = arabic ? "مساعد فلوراست" : "Floraste assistant";
+}
+<details class="florea-chat" id="florea-chat" dir="@(arabic ? "rtl" : "ltr")" data-language="@(arabic ? "ar" : "en")"
+         data-contact="@Url.Content("~/contactus")" data-shipping="@Url.Content("~/shipping-returns")"
+         data-about="@Url.Content("~/about-us")" data-orders="@Url.Content("~/order/history")"
+         data-privacy="@Url.Content("~/privacy-notice")" data-terms="@Url.Content("~/conditions-of-use")"
+         data-search="@Url.RouteUrl(NopRouteNames.General.SEARCH)">
+    <summary class="button-1" aria-label="@title"><img class="florea-chat__mark" src="@Url.Content("~/images/florea/chat-robot-floraste.png")" alt="" width="68" height="68" /></summary>
+    <section class="florea-chat__panel" aria-label="@title">
+        <h2>@title</h2>
+        <div class="florea-chat__messages" role="log" aria-live="polite">
+            <p>@(arabic ? "أهلًا! اسأليني عن منتجات فلوراست، التوصيل، أو الدفع. مثلاً: باقة ورد أحمر تحت 25 دينار." : "Hi! Ask about Floraste products, delivery, or payment. Try: red roses under 25 JOD.")</p>
+        </div>
+        <form action="@Url.Content("~/batla/suggest")">
+            @Html.AntiForgeryToken()
+            <label class="florea-chat__upload" title="@(arabic ? "ابحثي بصورة" : "Search with a photo")">
+                <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" aria-label="@(arabic ? "ابحثي بصورة" : "Search with a photo")" />
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 6.5h4l1.5-2h5l1.5 2h4a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" />
+                    <circle cx="12" cy="13" r="3.4" />
+                </svg>
+            </label>
+            <input name="request" required maxlength="300" aria-label="@(arabic ? "رسالتك" : "Your message")" placeholder="@(arabic ? "اكتبي سؤالك…" : "Type your question…")" />
+            <button class="button-1" type="submit">@(arabic ? "إرسال" : "Send")</button>
+        </form>
+    </section>
+</details>
+
+
+
+
+
+
+
+

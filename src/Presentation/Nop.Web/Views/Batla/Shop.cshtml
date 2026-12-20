@@ -1,0 +1,86 @@
+@model FloreaShopModel
+@{
+    Layout = "_ColumnsOne";
+    var arabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ar";
+    var occasion = Context.Request.Query["occasion"].ToString();
+    var (occasionTitle, selectedSlugs) = occasion switch
+    {
+        "birthday" => (arabic ? "هدايا عيد الميلاد" : "Birthday flowers and gifts",
+            new[] { "batla-2-05", "batla-1-07", "batla-2-04", "batla-1-10", "batla-2-09", "batla-1-14" }),
+        "thank-you" => (arabic ? "شكر وتقدير" : "Thank-you flowers and gifts",
+            new[] { "batla-2-01", "batla-1-09", "batla-2-03", "batla-1-05", "batla-2-07", "batla-1-11" }),
+        "anniversary" => (arabic ? "ورد لذكرى خاصة" : "Anniversary flowers and gifts",
+            new[] { "batla-1-01", "batla-1-15", "batla-2-02", "batla-1-03", "batla-2-15", "batla-2-13" }),
+        _ => (string.Empty, Array.Empty<string>())
+    };
+    var isOccasion = selectedSlugs.Length > 0;
+    var title = isOccasion ? occasionTitle : arabic ? "كل المنتجات" : "All products";
+    NopHtml.AddTitleParts(title);
+    var displayedProducts = isOccasion
+        ? selectedSlugs.Join(Model.Products, slug => slug, product => product.SeName, (_, product) => product).ToArray()
+        : Model.Products.ToArray();
+    if (!isOccasion && !Model.CategoryId.HasValue)
+        Random.Shared.Shuffle(displayedProducts);
+    var colors = new[]
+    {
+        new { Key = "red", En = "Red", Ar = "أحمر", Hex = "#a63042" },
+        new { Key = "pink", En = "Pink", Ar = "وردي", Hex = "#e5a0b1" },
+        new { Key = "white", En = "White", Ar = "أبيض", Hex = "#fffaf2" },
+        new { Key = "yellow", En = "Yellow", Ar = "أصفر", Hex = "#e8bd43" },
+        new { Key = "orange", En = "Orange", Ar = "برتقالي", Hex = "#df8753" },
+        new { Key = "purple", En = "Purple", Ar = "بنفسجي", Hex = "#a07caf" },
+        new { Key = "blue", En = "Blue", Ar = "أزرق", Hex = "#789bc5" },
+        new { Key = "green", En = "Green", Ar = "أخضر", Hex = "#718c69" }
+    };
+}
+<div class="page florea-shop">
+    <div class="page-title"><h1>@title</h1></div>
+    <div class="page-body">
+        <div class="florea-shop__filter-panel">
+            <div class="florea-shop__filter-heading">
+                <h2>@(arabic ? "تصفية المنتجات" : "Find your flowers")</h2>
+                @if (Model.CategoryId.HasValue || !string.IsNullOrEmpty(Model.Color) || isOccasion)
+                {
+                    <a class="florea-shop__clear" href="@Url.RouteUrl("FloreaShop")">@(arabic ? "مسح الفلاتر" : "Clear filters")</a>
+                }
+            </div>
+            <nav class="florea-shop__filter-group" aria-label="@(arabic ? "فلترة حسب الفئة" : "Filter by category")">
+                <span class="florea-shop__filter-label">@(arabic ? "الفئة" : "Category")</span>
+                <div class="florea-shop__filters">
+                    <a href="@Url.RouteUrl("FloreaShop", new { color = Model.Color })" aria-current="@(!Model.CategoryId.HasValue && !isOccasion ? "page" : null)">@(arabic ? "الكل" : "All")</a>
+                    @foreach (var category in Model.Categories)
+                    {
+                        <a href="@Url.RouteUrl("FloreaShop", new { categoryId = category.Id, color = Model.Color })" aria-current="@(Model.CategoryId == category.Id ? "page" : null)">@category.Name</a>
+                    }
+                </div>
+            </nav>
+            <nav class="florea-shop__filter-group" aria-label="@(arabic ? "فلترة حسب اللون" : "Filter by color")">
+                <span class="florea-shop__filter-label">@(arabic ? "اللون" : "Color")</span>
+                <div class="florea-shop__filters florea-shop__colors">
+                    <a href="@Url.RouteUrl("FloreaShop", new { categoryId = Model.CategoryId, occasion = isOccasion ? occasion : null })" aria-current="@(string.IsNullOrEmpty(Model.Color) ? "page" : null)">@(arabic ? "كل الألوان" : "All colors")</a>
+                    @foreach (var option in colors)
+                    {
+                        <a href="@Url.RouteUrl("FloreaShop", new { categoryId = Model.CategoryId, color = option.Key, occasion = isOccasion ? occasion : null })" aria-current="@(Model.Color == option.Key ? "page" : null)"><span class="florea-shop__swatch" style="background-color: @option.Hex" aria-hidden="true"></span>@(arabic ? option.Ar : option.En)</a>
+                    }
+                </div>
+            </nav>
+        </div>
+        @if (displayedProducts.Length == 0)
+        {
+            <p class="florea-shop__empty">@(arabic ? "ما في منتجات تطابق الفلاتر المختارة." : "No products match these filters.")</p>
+        }
+        else
+        {
+            <div class="product-grid">
+                <div class="item-grid">
+                    @foreach (var product in displayedProducts)
+                    {
+                        <div class="item-box"><partial name="_ProductBox" model="product" /></div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+

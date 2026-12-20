@@ -1,0 +1,85 @@
+@model TopicModel
+@using Nop.Core
+@inject IWorkContext workContext
+
+@{
+    var arabic = (await workContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    NopHtml.AppendCssFileParts("~/Themes/Bloom/Content/css/batla-story.css", excludeFromBundle: true);
+}
+
+<article class="batla-story" aria-labelledby="batla-story-title">
+    <header class="batla-story-hero">
+        <div class="batla-story-rail" aria-hidden="true">
+            <span>@(arabic ? "عن فلوراست" : "ABOUT FLORASTE")</span>
+            <i></i>
+        </div>
+        <svg class="batla-story-botanical" viewBox="0 0 150 220" fill="none" aria-hidden="true">
+            <path d="M32 202c19-43 30-85 31-157M63 119c-27-17-39-35-39-56 23 5 38 20 41 43M68 87c27-12 41-29 47-50-23 0-41 12-50 34M48 161c-23-7-38-20-45-39 22-4 42 4 53 20M66 143c23-4 40-16 52-34-22-8-42-3-56 14M62 45c-7-18-6-32 3-43 14 12 18 26 11 42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+
+        <div class="batla-story-copy">
+            <div class="batla-story-copy__main">
+                <p class="batla-story-kicker">@(arabic ? "قصتنا" : "OUR STORY")</p>
+                <h1 id="batla-story-title">
+                    <span>@(arabic ? "كل زهرة" : "Every flower")</span>
+                    <em>@(arabic ? "بتحكي عنك." : "speaks for you.")</em>
+                </h1>
+                <div class="batla-story-lead">
+                    <p>@(arabic
+                        ? "نؤمن أن الزهور أكثر من مجرد إضافة للمكان؛ هي طريقة للتعبير عن مشاعر قد يصعب قولها بالكلمات، ولإضفاء جمال وانتماء على تفاصيل البيت."
+                        : "We believe flowers do more than fill a space — they mark life’s moments, express what words can’t, and bring a sense of beauty and belonging home.")</p>
+                    <p>@(arabic
+                        ? "من باقة ننسقها بمحبة إلى نبتة تكبر معك، نهتم بكل تفصيلة لتكون هديتك أصدق، وبيتك أقرب لقلبك."
+                        : "From artfully crafted bouquets to plants that grow with you, every detail is rooted in one simple idea: meaningful beauty for everyday.")</p>
+                </div>
+                <a class="batla-story-cta" href="#batla-story-values">
+                    @(arabic ? "اكتشفي حكايتنا" : "Discover our story")
+                    <span aria-hidden="true">@(arabic ? "←" : "→")</span>
+                </a>
+                <p class="batla-story-signoff">@(arabic ? "فلوراست · زهور من القلب" : "FLORASTE · FLOWERS WITH FEELING")</p>
+            </div>
+        </div>
+
+        <figure class="batla-story-inset">
+            <img src="@Url.Content("~/images/floraste/about/wrapping-inset.jpg")" width="700" height="874"
+                 alt="@(arabic ? "يدان تلفان باقة ورد بورق وردي وكريمي" : "Florist hands wrapping blush roses in cream and pink paper")" loading="lazy" />
+        </figure>
+
+        <figure class="batla-story-photo">
+            <img src="@Url.Content("~/images/floraste/about/atelier-hero.jpg")" width="1500" height="857"
+                 alt="@(arabic ? "منسقة زهور ترتب باقة ورد في مشغل فلوراست" : "A florist arranging a blush and burgundy bouquet in her flower atelier")" fetchpriority="high" />
+            <figcaption class="batla-story-seal" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none"><path d="M24 40V23m0 8c-9 0-13-5-13-12 8 0 13 4 13 12Zm0-5c8 0 13-5 13-12-8 0-13 4-13 12Zm0-9c-6-4-7-9-4-14 6 4 8 9 4 14Z" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>@(arabic ? "منسّق بحب" : "GROWN WITH CARE")</span>
+                <i></i>
+            </figcaption>
+        </figure>
+    </header>
+
+    <section class="batla-story-values" id="batla-story-values" aria-label="@(arabic ? "قيم فلوراست" : "Floraste values")">
+        <article class="batla-story-value">
+            <span class="batla-story-value__number">01</span>
+            <svg class="batla-story-value__icon" viewBox="0 0 90 90" fill="none" aria-hidden="true"><path d="M43 78c4-19 5-36 4-58M47 47c-18-8-26-20-24-34 17 3 27 13 28 28M48 60c18-4 29-14 34-29-17-4-30 2-38 16M36 77c-9-2-15-7-18-15 9-2 17 1 22 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="48" cy="19" r="5" stroke="currentColor" stroke-width="1.5"/></svg>
+            <h2>@(arabic ? "اختيارات مدروسة" : "Thoughtful stems")</h2>
+            <p>@(arabic ? "نختار الزهور بعناية لتناسب ذوقك وتحكي إحساسك." : "Curated flowers with intention — seasonal, expressive, and designed to make life’s moments more meaningful.")</p>
+        </article>
+        <article class="batla-story-value">
+            <span class="batla-story-value__number">02</span>
+            <svg class="batla-story-value__icon" viewBox="0 0 90 90" fill="none" aria-hidden="true"><path d="M45 45 18 29 7 37l22 23 16-15Zm0 0 27-16 11 8-22 23-16-15Zm0 0v35m0-35c-6 0-11-4-11-10 0-5 4-9 11-9 7 0 11 4 11 9 0 6-5 10-11 10Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h2>@(arabic ? "صُنعت بحب" : "Made by hand")</h2>
+            <p>@(arabic ? "كل باقة ننسقها يدويًا بعناية، زهرة وراء زهرة." : "Each bouquet is artfully arranged by our florists, with an eye for detail, balance and lasting beauty.")</p>
+        </article>
+        <article class="batla-story-value">
+            <span class="batla-story-value__number">03</span>
+            <svg class="batla-story-value__icon" viewBox="0 0 90 90" fill="none" aria-hidden="true"><path d="M27 54h37l-4 24H31l-4-24Zm18 0V26m0 17c-12-1-18-7-18-18 11 0 18 5 18 18Zm0-8c11 0 18-6 18-17-11 0-18 6-18 17Zm-8 8c-9-5-12-12-10-21 9 3 14 10 14 19" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <h2>@(arabic ? "جذور من عناية" : "Rooted in care")</h2>
+            <p>@(arabic ? "نباتات وأصص نختارها لتضيف لمسة خضراء محببة لبيتك." : "A considered collection of houseplants, chosen for their beauty and the calm, living feeling they bring to your space.")</p>
+        </article>
+    </section>
+
+    <section class="batla-story-gallery" aria-label="@(arabic ? "لحظات من مشغل فلوراست" : "Moments from the Floraste atelier")">
+        <figure><img src="@Url.Content("~/images/floraste/about/florist-at-work.jpg")" width="1200" height="800" alt="@(arabic ? "منسقة زهور تختار الورود من مشغلها" : "A florist choosing fresh flowers in her atelier")" loading="lazy" /></figure>
+        <figure><img src="@Url.Content("~/images/floraste/about/bouquet-wrapping.jpg")" width="1200" height="800" alt="@(arabic ? "يدان تربطان شريطًا ورديًا حول باقة مغلفة" : "Hands tying a dusty rose ribbon around a wrapped bouquet")" loading="lazy" /></figure>
+        <figure><img src="@Url.Content("~/images/floraste/about/plant-care.jpg")" width="1200" height="800" alt="@(arabic ? "العناية بنبتة خضراء في أصيص خزفي" : "A florist caring for a green plant in a ceramic pot")" loading="lazy" /></figure>
+    </section>
+</article>

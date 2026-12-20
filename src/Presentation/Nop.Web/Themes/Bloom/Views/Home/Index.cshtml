@@ -1,0 +1,323 @@
+@using Nop.Core
+@using Nop.Core.Domain.Catalog
+@using Nop.Services.Localization
+@using Nop.Services.Catalog
+@inject ILocalizationService localizationService
+@inject ICategoryService categoryService
+@inject IStoreContext storeContext
+@inject IWorkContext workContext
+
+@{
+    Layout = "_ColumnsOne";
+
+    var store = await storeContext.GetCurrentStoreAsync();
+    var homepageTitle = await localizationService.GetLocalizedAsync(store, s => s.HomepageTitle);
+    var homepageDescription = await localizationService.GetLocalizedAsync(store, s => s.HomepageDescription);
+    if (!string.IsNullOrEmpty(homepageTitle))
+    {
+        NopHtml.AddTitleParts(homepageTitle);
+        ViewData["StorefrontTitleStandalone"] = true;
+    }
+    if (!string.IsNullOrEmpty(homepageDescription))
+    {
+        NopHtml.AddMetaDescriptionParts(homepageDescription);
+    }
+
+    NopHtml.AppendPageCssClassParts("html-home-page");
+    var arabic = (await workContext.GetWorkingLanguageAsync()).LanguageCulture.StartsWith("ar", StringComparison.OrdinalIgnoreCase);
+    var plantCategory = (await categoryService.GetAllCategoriesAsync(store.Id))
+        .FirstOrDefault(category => category.ParentCategoryId == 0 &&
+            (category.Name.Contains("نبات", StringComparison.OrdinalIgnoreCase) ||
+             category.Name.Contains("مزروع", StringComparison.OrdinalIgnoreCase) ||
+             category.Name.Contains("houseplant", StringComparison.OrdinalIgnoreCase)));
+    var plantsUrl = Url.RouteUrl("FloreaShop", plantCategory is null ? null : new { categoryId = plantCategory.Id });
+}
+<div class="page home-page batla-home">
+    <div class="page-body">
+        <div class="floraste-scroll-art" aria-hidden="true">
+            <img class="floraste-scroll-art__butterfly" src="@Url.Content("~/images/floraste/pink-butterfly-cutout.png")" alt="" />
+        </div>
+        @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageTop })
+        <section class="batla-hero" aria-labelledby="batla-hero-title">
+            <img class="batla-hero__image" src="@Url.Content("~/images/floraste/hero-rose-garden.jpg")" alt="" fetchpriority="high" decoding="async" />
+            <div class="batla-hero__copy">
+                <p class="batla-hero__eyebrow">@(arabic ? "حديقة من المشاعر" : "A garden of emotions")</p>
+                <h1 id="batla-hero-title">@(arabic ? "مرحبًا بكِ في فلوراست" : "Welcome to Floraste")</h1>
+                <p class="batla-hero__summary">@(arabic ? "حيث تحكي كل زهرة حكاية" : "Where every flower tells a story")</p>
+                <div class="batla-hero__actions">
+                    <a class="batla-hero__button batla-hero__button--garden" href="#batla-categories-title">@(arabic ? "استكشفي حديقتنا" : "Explore our garden")</a>
+                    <a class="batla-hero__button batla-hero__button--shop" href="@Url.RouteUrl("FloreaShop")">@(arabic ? "تسوّقي الزهور" : "Shop flowers")</a>
+                </div>
+            </div>
+            <a class="batla-hero__scroll" href="#batla-categories-title" aria-label="@(arabic ? "انتقلي إلى الفئات" : "Scroll to shop categories")">
+                <span aria-hidden="true"></span>
+            </a>
+            <svg class="batla-hero__wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+                <path d="M0 44 C155 95 298 27 462 48 C642 71 718 107 884 78 C1070 46 1234 21 1440 61 L1440 120 L0 120 Z"></path>
+            </svg>
+        </section>
+
+        <div class="batla-hero__petals" aria-hidden="true">
+            @for (var petalIndex = 0; petalIndex < 12; petalIndex++)
+            {
+                <img class="batla-hero__petal" src="@Url.Content("~/images/floraste/login/rose-bloom-petal.png")" alt="" />
+            }
+        </div>
+        <div class="batla-home__content">
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeCategories })
+            <section class="bloom-home-categories" aria-labelledby="batla-categories-title">
+                <h2 class="bloom-section-title" id="batla-categories-title">@(arabic ? "تسوّق حسب الفئة" : "Shop by category")</h2>
+                @await Component.InvokeAsync(typeof(HomepageCategoriesViewComponent))
+            </section>
+
+            <section class="floraste-green-story" aria-labelledby="floraste-green-story-title">
+                <figure class="floraste-green-story__scene">
+                    <img src="@Url.Content("~/images/floraste/home-plants-editorial.webp")"
+                         alt="@(arabic ? "نباتات منزلية خضراء قرب نافذة مضاءة بضوء الصباح" : "Lush houseplants in a warm home corner by a sunlit window")"
+                         loading="lazy" decoding="async" width="1584" height="1024" />
+                    <figcaption>@(arabic ? "مساحة صغيرة للحياة كل يوم" : "A little more life, every day")</figcaption>
+                </figure>
+                <div class="floraste-green-story__copy">
+                    <p class="floraste-green-story__eyebrow">@(arabic ? "ركنٌ ينمو معك" : "THE GREEN EDIT")</p>
+                    <h2 id="floraste-green-story-title">
+                        @(arabic ? "قليلٌ من الأخضر،" : "A little green.")<br />
+                        <em>@(arabic ? "وكثيرٌ من الحياة." : "A whole new feeling.")</em>
+                    </h2>
+                    <p class="floraste-green-story__text">@(arabic
+                        ? "بين ضوء الصباح وهدوء المساء، تضيف النبتة للمكان حضورًا حيًا يغيّر إحساسه. اختاري ما يشبه زاويتك، ودعيها تكبر مع أيامك."
+                        : "From morning light to quiet evenings, a living plant gives a room its own rhythm. Find the one that belongs in your corner, and let it grow with your days.")</p>
+                    <a class="floraste-green-story__link" href="@plantsUrl">
+                        @(arabic ? "اكتشفي المزروعات" : "Explore houseplants")
+                        <span aria-hidden="true">@(arabic ? "↖" : "↗")</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="floraste-occasions" aria-labelledby="floraste-occasions-title">
+                <div class="floraste-occasions__cards">
+                    <h2 id="floraste-occasions-title">@(arabic ? "شو بتحبّي تقولي؟" : "What would you like to say?")</h2>
+                    <div class="floraste-occasions__grid">
+                        <figure class="floraste-occasions__photo-card">
+                            <img src="@Url.Content("~/images/floraste/occasions/birthday.jpg")" alt="@(arabic ? "باقة ورد بجانب كعكة عيد ميلاد مضاءة بشمعة" : "Pink rose bouquet beside a birthday cake with a lit candle")" loading="lazy" width="1400" height="700" />
+                            <figcaption>@(arabic ? "عيد ميلاد سعيد" : "Happy Birthday")</figcaption>
+                        </figure>
+                        <figure class="floraste-occasions__photo-card">
+                            <img src="@Url.Content("~/images/floraste/occasions/thank-you.jpg")" alt="@(arabic ? "باقة ورد تُقدّم مع بطاقة إهداء" : "A hand offering a flower bouquet beside a blank gift card")" loading="lazy" width="1400" height="700" />
+                            <figcaption>@(arabic ? "شكراً من القلب" : "Thank You")</figcaption>
+                        </figure>
+                        <figure class="floraste-occasions__photo-card">
+                            <img src="@Url.Content("~/images/floraste/occasions/anniversary.jpg")" alt="@(arabic ? "باقة ورود حمراء مع شموع وأكواب احتفالاً بذكرى الزواج" : "Romantic red rose bouquet with candles and paired glasses for an anniversary")" loading="lazy" width="1400" height="700" />
+                            <figcaption>@(arabic ? "ذكرى زواج سعيدة" : "Happy Anniversary")</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <div class="florea-bouquet-builder floraste-occasions__atelier" aria-labelledby="florea-bouquet-builder-title">
+                    <figure class="floraste-occasions__workbench-paper" aria-hidden="true">
+                    <img class="floraste-occasions__workbench" src="@Url.Content("~/images/floraste/bouquet-workbench-torn-all-sides.png")" alt="" width="1536" height="1024" loading="lazy" />
+                </figure>
+                    <div class="floraste-occasions__details">
+                        <h2 id="florea-bouquet-builder-title">@(arabic ? "نسّقي باقتك بنفسك" : "Design your own bouquet")</h2>
+                        <ol class="floraste-occasions__steps">
+                            <li><span aria-hidden="true">1</span>@(arabic ? "اختاري زهورك" : "Pick your stems")</li>
+                            <li><span aria-hidden="true">2</span>@(arabic ? "اختاري التغليف" : "Choose your wrap")</li>
+                            <li><span aria-hidden="true">3</span>@(arabic ? "ضيفي رسالة" : "Add a note")</li>
+                        </ol>
+                        <a class="button-1" href="@(await NopUrl.RouteGenericUrlAsync<Product>(new { SeName = "design-your-bouquet" }))">
+                            @(arabic ? "ابدئي تنسيق باقتك" : "Start designing") <span aria-hidden="true">@(arabic ? "←" : "→")</span>
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            @await Component.InvokeAsync(typeof(WidgetViewComponent), new { widgetZone = PublicWidgetZones.HomepageBeforeProducts })
+            <div id="batla-featured">
+                @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script asp-location="Footer">
+    (() => {
+        const home = document.querySelector('.batla-home');
+        if (home && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const art = home.querySelector('.floraste-scroll-art');
+            const butterfly = art?.querySelector('.floraste-scroll-art__butterfly');
+            const footer = document.querySelector('.footer');
+            let ticking = false;
+            let restTimer;
+            let landingTimer;
+            const clamp = (value, min, max) => Math.max(min, Math.min(value, max));
+            const moveToCurrentSection = () => {
+                if (!art || !butterfly || !gardenImage) return;
+                if (window.scrollY <= 0) {
+                    perchOnGardenRose();
+                    return;
+                }
+
+                const size = butterfly.offsetWidth;
+                const start = getGardenPerch();
+                const progress = clamp(window.scrollY / (innerHeight * .65), 0, 1);
+                const phase = window.scrollY / Math.max(innerHeight, 1);
+                const flightX = innerWidth * (.76 + .12 * Math.cos(phase * 2.1));
+                const flightY = innerHeight * (.36 + .14 * Math.sin(phase * 2.7));
+                let x = start.x + (flightX - start.x) * progress;
+                let y = start.y + (flightY - start.y) * progress;
+                const logo = footer?.querySelector('.florea-logo');
+                const logoRect = logo?.getBoundingClientRect();
+                const remainingScroll = document.documentElement.scrollHeight - innerHeight - window.scrollY;
+                const approach = logoRect && logoRect.top < innerHeight
+                    ? Math.max(clamp((innerHeight * .92 - logoRect.top) / (innerHeight * .38), 0, 1),
+                               clamp(1 - Math.max(0, remainingScroll - 2) / 180, 0, 1))
+                    : 0;
+
+                if (logoRect && approach > 0) {
+                    x += (logoRect.right + 3 + size * .5 - x) * approach;
+                    y += (logoRect.top + logoRect.height * .62 - y) * approach;
+                }
+
+                art.classList.toggle('on-footer', approach === 1);
+                if (approach < 1 && butterfly.parentElement !== art) {
+                    art.append(butterfly);
+                    art.classList.remove('is-settled');
+                }
+                art.style.setProperty('--butterfly-x', (clamp(x, size * .5, innerWidth - size * .5) - size * .5) + 'px');
+                art.style.setProperty('--butterfly-y', (y - size * .62) + 'px');
+            };
+            const gardenImage = home.querySelector('.batla-hero__image');
+            const getGardenPerch = () => {
+                const rect = gardenImage.getBoundingClientRect();
+                const imageRatio = (gardenImage.naturalWidth || 1672) / (gardenImage.naturalHeight || 941);
+                const width = Math.max(rect.width, rect.height * imageRatio);
+                const height = width / imageRatio;
+                const x = rect.left + (rect.width - width) / 2 + width * .897;
+                const y = rect.top + (rect.height - height) * .52 + height * .307;
+                const size = butterfly.offsetWidth;
+                return { x: clamp(x, size * .5, innerWidth - size * .5), y };
+            };
+            const perchOnGardenRose = () => {
+                if (!gardenImage || !art || !butterfly) return;
+                const { x: visibleX, y } = getGardenPerch();
+                const size = butterfly.offsetWidth;
+
+                if (butterfly.parentElement !== art) art.append(butterfly);
+                art.classList.remove('is-flying', 'on-footer', 'is-settled');
+                art.classList.add('is-perched');
+                art.style.setProperty('--butterfly-x', (visibleX - size * .5) + 'px');
+                art.style.setProperty('--butterfly-y', (y - size * .62) + 'px');
+            };
+
+            if (window.scrollY < 4) {
+                perchOnGardenRose();
+                gardenImage?.addEventListener('load', () => {
+                    if (window.scrollY < 4) perchOnGardenRose();
+                }, { once: true });
+            }
+            window.addEventListener('resize', () => {
+                if (window.scrollY < 4) perchOnGardenRose();
+            });
+
+            const updateScrollArt = () => {
+                moveToCurrentSection();
+                art?.classList.toggle('is-flying', window.scrollY > 0);
+                art?.classList.remove('is-perched');
+                ticking = false;
+            };
+            window.addEventListener('scroll', () => {
+                window.clearTimeout(restTimer);
+                window.clearTimeout(landingTimer);
+                if (!ticking) {
+                    ticking = true;
+                    requestAnimationFrame(updateScrollArt);
+                }
+                restTimer = window.setTimeout(() => {
+                    if (window.scrollY < 4) {
+                        perchOnGardenRose();
+                        return;
+                    }
+                    moveToCurrentSection();
+                    art?.classList.remove('is-flying');
+                    art?.classList.add('is-perched');
+                    const logo = footer?.querySelector('.florea-logo');
+                    if (logo && art.classList.contains('on-footer') && !art.classList.contains('is-settled')) {
+                        landingTimer = window.setTimeout(() => {
+                            const logoLink = logo.parentElement;
+                            logoLink.classList.add('floraste-butterfly-landing');
+                            const logoBounds = logo.getBoundingClientRect();
+                            const linkBounds = logoLink.getBoundingClientRect();
+                            logoLink.style.setProperty('--perch-left', (logoBounds.right - linkBounds.left + 3) + 'px');
+                            logoLink.style.setProperty('--perch-top', (logoBounds.top - linkBounds.top + logoBounds.height * .62) + 'px');
+                            logoLink.append(butterfly);
+                            art.classList.add('is-settled');
+                        }, 850);
+                    }
+                }, 260);
+            }, { passive: true });
+        }
+
+        const hero = document.querySelector('.batla-hero');
+        const header = document.querySelector('.bloom-header-wrap');
+        if (!hero || !header) return;
+
+        const updateHero = () => {
+            hero.style.setProperty('--florea-header-height', Math.ceil(header.getBoundingClientRect().height) + 'px');
+        };
+        updateHero();
+        new ResizeObserver(updateHero).observe(header);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            const petalLayer = home.querySelector('.batla-hero__petals');
+            const random = (min, max) => min + Math.random() * (max - min);
+            const petals = Array.from(petalLayer.querySelectorAll('.batla-hero__petal')).map( (element, index, all) => {
+                element.style.left = (4 + (index + random(.12, .9)) * 92 / all.length) + '%';
+                element.style.top = random(3, 17) + 'vh';
+                element.style.width = 'clamp(28px, ' + random(2.4, 3.9) + 'vw, 60px)';
+                const direction = random(0, 1) < .5 ? -1 : 1;
+                const sway = direction * random(28, 94);
+                const angle = random(-65, 65);
+                const distance = random(120, 158);
+                const transform = (x, y, turn, tilt) =>
+                    'translate3d(' + x + 'px,' + y + 'vh,0) rotate(' + turn + 'deg) rotateY(' + tilt + 'deg)';
+
+                return element.animate([
+                    { opacity: 0, transform: transform(0, 0, angle, 15) },
+                    { offset: .13, opacity: 1, transform: transform(sway * .3, distance * .08, angle + 24, -28) },
+                    { offset: .41, opacity: 1, transform: transform(-sway * .45, distance * .32, angle - 34, 41) },
+                    { offset: .72, opacity: 1, transform: transform(sway, distance * .66, angle + 60, -35) },
+                    { opacity: 0, transform: transform(sway * .42, distance, angle + 108, 28) }
+                ], { duration: random(5800, 9700), delay: random(-7800, 500), iterations: Infinity, easing: 'ease-in-out' });
+            });
+            const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+            let heroParallaxTicking = false;
+            const updateHeroParallax = () => {
+                const bounds = hero.getBoundingClientRect();
+                const offset = Math.max(-20, Math.min(20, bounds.top * -.035));
+                petalLayer.style.top = Math.max(-window.innerHeight * .45, bounds.top) + 'px';
+                const showPetals = bounds.bottom > -window.innerHeight * .55 && !motionPreference.matches;
+                petalLayer.style.visibility = showPetals ? 'visible' : 'hidden';
+                petals.forEach(animation => {
+                    if (showPetals && animation.playState === 'paused') animation.play();
+                    if (!showPetals && animation.playState === 'running') animation.pause();
+                });
+                hero.style.setProperty('--hero-parallax-y', offset + 'px');
+                heroParallaxTicking = false;
+            };
+            window.addEventListener('scroll', () => {
+                if (heroParallaxTicking) return;
+                heroParallaxTicking = true;
+                requestAnimationFrame(updateHeroParallax);
+            }, { passive: true });
+            updateHeroParallax();
+        }
+    })();
+</script>
+
+
+
+
+
+
+
+

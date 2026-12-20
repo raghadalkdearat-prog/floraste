@@ -1,0 +1,58 @@
+@using Nop.Services.Localization
+@using Nop.Core
+@inject ILocalizationService localizationService
+@inject IStoreContext storeContext
+@inject IWorkContext workContext
+
+@{
+    Layout = "_ColumnsOne";
+    var isArabic = (await workContext.GetWorkingLanguageAsync()).Rtl;
+    var occasions = isArabic ? new[] { "عيد ميلاد", "تخرّج", "شكر", "ذكرى زواج" } : new[] { "Birthday", "Graduation", "Thank you", "Anniversary" };
+
+    var homepageTitle = await localizationService.GetLocalizedAsync(await storeContext.GetCurrentStoreAsync(), s => s.HomepageTitle);
+
+    //title
+    if (!string.IsNullOrEmpty(homepageTitle))
+    {
+        NopHtml.AddTitleParts(homepageTitle);
+    }
+
+    var homepageDescription = await localizationService.GetLocalizedAsync(await storeContext.GetCurrentStoreAsync(), s => s.HomepageDescription);
+
+    //meta
+    if (!string.IsNullOrEmpty(homepageDescription))
+    {
+        NopHtml.AddMetaDescriptionParts(homepageDescription);
+    }
+
+    //page class
+    NopHtml.AppendPageCssClassParts("html-home-page");
+}
+<div class="page home-page batla-home">
+    <div class="page-body">
+        <section class="batla-hero" aria-labelledby="batla-title">
+            <div class="batla-intro">
+                <h1 id="batla-title">@T("Batla.Home.Title")</h1>
+                <p>@T("Batla.Home.Intro")</p>
+                <div class="batla-actions">
+                    <a class="batla-primary" href="#batla-catalog">@T("Batla.Home.Browse")</a>
+                    <a class="batla-secondary" href="#batla-assistant-title">@T("Batla.Assistant.Title")</a>
+                </div>
+            </div>
+            <img src="@Url.Content("~/images/batla/hero.jpg")" alt="@T("Batla.Home.HeroAlt")" fetchpriority="high">
+        </section>
+        <section id="batla-catalog" aria-labelledby="batla-catalog-title">
+            <h2 class="batla-section-heading" id="batla-catalog-title">@T("Batla.Home.Categories")</h2>
+            @await Component.InvokeAsync(typeof(HomepageCategoriesViewComponent))
+        </section>
+        <nav class="batla-occasions" aria-labelledby="batla-occasions-title">
+            <h2 id="batla-occasions-title">@(isArabic ? "اختاري حسب المناسبة" : "Shop by occasion")</h2>
+            @foreach (var occasion in occasions)
+            {
+                <a href="#batla-assistant-title" data-occasion="@occasion">@occasion</a>
+            }
+        </nav>
+        @await Component.InvokeAsync(typeof(HomepageProductsViewComponent))
+        <partial name="_BatlaAssistant" />
+    </div>
+</div>
